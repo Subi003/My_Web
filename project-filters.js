@@ -46,9 +46,21 @@
       border-radius: 18px; color: var(--muted); text-align: center; background: var(--panel-soft);
     }
     .project-card[hidden] { display: none; }
+    .back-to-top {
+      position: fixed; right: max(20px, env(safe-area-inset-right));
+      bottom: max(20px, env(safe-area-inset-bottom)); z-index: 20;
+      width: 48px; height: 48px; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 16px;
+      color: #07111f; background: linear-gradient(120deg, var(--primary), #4ec8ff 50%, #8b5cf6);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .24); font: inherit; font-size: 1.35rem;
+      font-weight: 800; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .back-to-top:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, .3); }
+    .back-to-top:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+    .back-to-top[hidden] { display: none; }
     @media (prefers-reduced-motion: reduce) {
-      .project-filter-button { transition: none; }
-      .project-filter-button:hover { transform: none; }
+      .project-filter-button, .back-to-top { transition: none; }
+      .project-filter-button:hover, .back-to-top:hover { transform: none; }
     }
   `;
   document.head.appendChild(style);
@@ -81,6 +93,28 @@
   tools.append(buttonList, search, count);
   sectionHeading.insertAdjacentElement('afterend', tools);
   projectsGrid.insertAdjacentElement('beforeend', empty);
+
+  const backToTop = document.createElement('button');
+  backToTop.className = 'back-to-top';
+  backToTop.type = 'button';
+  backToTop.textContent = '↑';
+  backToTop.setAttribute('aria-label', 'Back to top');
+  backToTop.title = 'Back to top';
+  backToTop.hidden = true;
+  document.body.appendChild(backToTop);
+
+  function updateBackToTop() {
+    backToTop.hidden = window.scrollY < 400;
+  }
+
+  window.addEventListener('scroll', updateBackToTop, { passive: true });
+  backToTop.addEventListener('click', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   const projectData = cards.map((card) => {
     const badge = card.querySelector('.project-badge')?.textContent.trim() || '';
