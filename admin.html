@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Portfolio Admin | Sudhanshu Bhardwaj</title>
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body data-theme="ai-studio" class="admin-page">
+  <main class="admin-shell">
+    <header class="admin-header">
+      <a class="admin-brand" href="index.html"><span class="brand-mark">SB</span><span>Portfolio Admin</span></a>
+      <a href="index.html" class="back-link">View website ↗</a>
+    </header>
+
+    <section id="loginPanel" class="auth-card">
+      <p class="eyebrow">Private workspace</p>
+      <h1>Manage your projects</h1>
+      <p class="muted">Sign in to sync repositories and curate the public portfolio.</p>
+      <form id="loginForm" class="stack-form">
+        <label>Username<input name="username" autocomplete="username" value="admin" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary-button" type="submit">Sign in</button>
+      </form>
+      <p id="loginNotice" class="notice" role="status"></p>
+      <p class="security-note">The initial password is <code>admin</code>. You must replace it with a strong password on first sign-in.</p>
+    </section>
+
+    <section id="passwordPanel" class="auth-card" hidden>
+      <p class="eyebrow">First sign-in</p>
+      <h1>Set a new password</h1>
+      <p class="muted">Choose at least 12 characters before opening the admin panel.</p>
+      <form id="passwordForm" class="stack-form">
+        <label>Current password<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+        <label>New password<input name="newPassword" type="password" autocomplete="new-password" minlength="12" required></label>
+        <button class="primary-button" type="submit">Save password</button>
+      </form>
+      <p id="passwordNotice" class="notice" role="status"></p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="dashboard-heading">
+        <div><p class="eyebrow">Repository library</p><h1>Projects</h1><p id="syncStatus" class="muted">Loading your GitHub repositories…</p></div>
+        <div class="dashboard-actions"><button id="syncButton" class="secondary-button" type="button">Sync repositories</button><button id="logoutButton" class="quiet-button" type="button">Sign out</button></div>
+      </div>
+      <aside class="privacy-callout"><strong>Private repositories stay hidden.</strong> Turn on “Show on website” only when you intend to publish the project summary. Private repository source code and README text stay behind this admin login.</aside>
+      <div class="library-toolbar"><label class="search-label">Find a project<input id="projectSearch" type="search" placeholder="Search repositories"></label><p id="projectCount" class="muted"></p></div>
+      <div id="projectList" class="project-list" aria-live="polite"></div>
+      <p id="dashboardNotice" class="notice" role="status"></p>
+    </section>
+  </main>
+  <dialog id="videoDialog" class="video-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Close video preview">×</button></form>
+    <p class="eyebrow">README video draft</p><h2 id="videoTitle">Project video</h2>
+    <p class="muted">A short animated overview built from this repository’s README.</p>
+    <canvas id="videoCanvas" width="1280" height="720" aria-label="Generated project video preview"></canvas>
+    <div class="video-actions"><button id="makeVideoButton" class="primary-button" type="button">Create video</button><a id="downloadVideo" class="secondary-button" hidden download>Download WebM</a></div>
+    <p id="videoNotice" class="notice" role="status"></p>
+  </dialog>
+  <script src="api-config.js"></script>
+  <script src="video-generator.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
