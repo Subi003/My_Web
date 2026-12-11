@@ -139,8 +139,10 @@
         .topbar { align-items: flex-start; flex-direction: column; }
       }
     </style>
+    <link rel="stylesheet" href="themes.css" />
+    <link rel="stylesheet" href="theme-layouts.css" />
   </head>
-  <body>
+  <body data-theme="ai-studio">
     <div class="container">
       <header class="topbar">
         <a href="index.html" class="brand" aria-label="Back to portfolio">
@@ -150,6 +152,9 @@
         <nav class="nav-links" aria-label="Case study nav">
           <a href="index.html">Back to portfolio</a>
         </nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Theme, current design: AI Studio. Activate to switch.">
+          <span>Theme</span><span class="theme-toggle-name" id="themeName" aria-live="polite">AI Studio</span>
+        </button>
       </header>
 
       <section class="hero">
@@ -216,6 +221,7 @@
 
       <footer>Designed as a lightweight, product-first portfolio case study.</footer>
     </div>
+    <script src="theme-switcher.js"></script>
   </body>
 </html>
 
