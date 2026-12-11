@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const initializeFilters = () => {
 
   const projectsGrid = document.querySelector('.projects-grid');
   if (!projectsGrid) return;
@@ -160,4 +161,7 @@
 
   search.addEventListener('input', updateProjects);
   updateProjects();
+  };
+  if (window.PORTFOLIO_CATALOG_PENDING) window.addEventListener('portfolio:projects-ready', initializeFilters, { once: true });
+  else initializeFilters();
 })();
