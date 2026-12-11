@@ -1,3 +1,4 @@
+
 (() => {
   "use strict";
   const apiBase = (window.PORTFOLIO_API_BASE || "").replace(/\/$/, "");
@@ -170,7 +171,9 @@
     finally { button.disabled = false; }
   });
 
-  $("#logoutButton").addEventListener("click", () => {
+  $("#logoutButton").addEventListener("click", async () => {
+    try { await request("/admin/logout", { method: "POST", body: "{}" }); }
+    catch { /* Expired sessions are removed locally as well. */ }
     sessionStorage.removeItem(tokenKey);
     dashboard.hidden = true;
     loginPanel.hidden = false;
@@ -178,3 +181,4 @@
 
   checkSession();
 })();
+
