@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
   const apiBase = (window.PORTFOLIO_API_BASE || "").replace(/\/$/, "");
@@ -120,6 +119,7 @@
       panel.hidden = !panel.hidden;
     }
     if (event.target.closest(".save-project")) {
+      const saveButton = event.target.closest(".save-project");
       const field = (name) => card.querySelector(`[data-field="${name}"]`);
       const settings = {
         fullName: repo.full_name,
@@ -130,10 +130,12 @@
         customLink: field("customLink").value,
         description: field("description").value
       };
+      saveButton.disabled = true;
       try {
         await request("/admin/projects", { method: "POST", body: JSON.stringify(settings) });
         showNotice("#dashboardNotice", `Saved ${repo.full_name}.`, false);
       } catch (error) { showNotice("#dashboardNotice", error.message); }
+      finally { saveButton.disabled = false; }
     }
     if (event.target.closest(".make-video")) {
       if (!window.ProjectVideo) { showNotice("#dashboardNotice", "Video generation is not available in this browser."); return; }
@@ -149,6 +151,7 @@
         try {
           const blob = await window.ProjectVideo.create($("#videoCanvas"), repo);
           const link = $("#downloadVideo");
+          if (link.href.startsWith("blob:")) URL.revokeObjectURL(link.href);
           link.href = URL.createObjectURL(blob);
           link.download = `${repo.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-overview.webm`;
           link.hidden = false;
@@ -181,4 +184,3 @@
 
   checkSession();
 })();
-
