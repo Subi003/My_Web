@@ -141,8 +141,9 @@
     </style>
     <link rel="stylesheet" href="themes.css" />
     <link rel="stylesheet" href="theme-layouts.css" />
+    <link rel="stylesheet" href="ai-studio.css" />
   </head>
-  <body data-theme="ai-studio">
+  <body class="case-study-page" data-theme="ai-studio">
     <div class="container">
       <header class="topbar">
         <a href="index.html" class="brand" aria-label="Back to portfolio">
@@ -152,9 +153,7 @@
         <nav class="nav-links" aria-label="Case study nav">
           <a href="index.html">Back to portfolio</a>
         </nav>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Theme, current design: AI Studio. Activate to switch.">
-          <span>Theme</span><span class="theme-toggle-name" id="themeName" aria-live="polite">AI Studio</span>
-        </button>
+        <div class="theme-picker"><label for="themeSelect">Theme</label><select class="theme-select" id="themeSelect" name="theme" aria-label="Choose site theme"><option value="editorial">Editorial</option><option value="ai-studio" selected>AI Studio</option><option value="neo-brutalist">Neo-brutalist</option></select></div>
       </header>
 
       <section class="hero">
