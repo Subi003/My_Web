@@ -6,7 +6,14 @@ const INITIAL_PASSWORD = "admin";
 function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extraHeaders }
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "referrer-policy": "no-referrer",
+      ...extraHeaders
+    }
   });
 }
 
@@ -191,6 +198,13 @@ async function catalog(env) {
   return await env.PORTFOLIO_KV.get(CATALOG_KEY, "json") || syncCatalog(env);
 }
 
+function safeHttps(value, fallback = "") {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : fallback;
+  } catch { return fallback; }
+}
+
 function publicProject(repo, settings) {
   const setting = settings[repo.full_name.toLowerCase()] || {};
   if (!setting.visible || repo.archived) return null;
@@ -203,7 +217,7 @@ function publicProject(repo, settings) {
     topics: repo.topics,
     featured: Boolean(setting.featured),
     priority: Number(setting.priority) || 0,
-    link: setting.includeLink === false ? "" : (setting.customLink || repo.homepage || repo.html_url)
+    link: setting.includeLink === false ? "" : safeHttps(setting.customLink || repo.homepage, repo.html_url)
   };
 }
 
