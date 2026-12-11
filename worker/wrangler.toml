@@ -1,0 +1,15 @@
+name = "subi003-portfolio-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "PORTFOLIO_KV"
+id = "REPLACE_WITH_CLOUDFLARE_KV_NAMESPACE_ID"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+GITHUB_USERNAME = "Subi003"
+ADMIN_USERNAME = "admin"
+ALLOWED_ORIGIN = "https://subi003.github.io"

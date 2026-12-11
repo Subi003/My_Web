@@ -1,25 +1,36 @@
 # Sudhanshu Bhardwaj — Portfolio
 
-A personal portfolio website showcasing Sudhanshu Bhardwaj's work, skills, and contact information.
+A personal portfolio with three design themes, a live GitHub repository catalog, and a protected project admin panel.
 
-## View the site
+## Live website
 
-Open `index.html` in a browser, or visit the live site if it is deployed through GitHub Pages.
+Visit https://subi003.github.io/My_Web/.
 
-## Features
+## Project catalog
 
-- Responsive portfolio with the AI Studio design as the default
-- A **Theme** dropdown for Editorial, AI Studio, and Neo-brutalist styles
-- The selected theme is saved in the browser and shared with the OpsPilot AI case study
-- Project filters, search, and resume download
-- Original AI Studio landscape artwork with compact project previews
+The public Projects section loads visible repositories from a secure API. Public repositories are shown by default. Private repositories are discovered and listed only inside Admin, and stay hidden from website visitors until you explicitly publish their summary. The repository token and full README content remain in the server-side Worker.
 
-## Files
+New repositories are discovered automatically during a 15-minute sync, or immediately using **Sync repositories** in Admin. Each project can be hidden or shown, featured, assigned a sort priority, given a custom HTTPS link, or shown without a link.
 
-- `index.html` — portfolio homepage
-- `project-case-study.html` — OpsPilot AI case study
-- `themes.css` and `theme-layouts.css` — theme tokens and the three design directions
-- `ai-studio.css` and `ai-studio-landscape.svg` — selected AI Studio treatment and landscape
-- `theme-switcher.js` — dropdown behavior and saved preference
-- `project-filters.js` — project search and category filters
-- `Sudhanshu_Bhardwaj_Resume.pdf` — downloadable resume
+## Admin and API setup
+
+Open [admin.html](https://subi003.github.io/My_Web/admin.html). The initial credentials are **admin / admin**; the first sign-in requires setting a new password of at least 12 characters.
+
+The private-repository API is a Cloudflare Worker. Follow [worker/README.md](worker/README.md) to deploy it, configure its KV namespace and secrets, then set its URL in api-config.js. Do not commit a GitHub token or put it in browser JavaScript. GitHub Pages is public, so private project descriptions should only be published when you choose **Show on website**.
+
+## README video drafts
+
+The admin can read a repository README and create a short animated WebM overview in the browser. Review the generated video before sharing it. Video creation is local to the browser tab and does not upload source files to a video service.
+
+## Themes
+
+The **Theme** button cycles Editorial, AI Studio, and Neo-brutalist. AI Studio is the default.
+
+## Main files
+
+- index.html — portfolio website
+- project-catalog.js — loads the public project catalog
+- admin.html, admin.js, admin.css — project management screen
+- video-generator.js — README-based WebM video creation
+- worker/src/index.js — private repository API, admin authentication, and scheduled sync
+- project-filters.js — project search and category filters
