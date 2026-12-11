@@ -1,0 +1,9 @@
+body[data-theme="ai-studio"]{--bg:#050a18;--panel:rgba(10,18,39,.82);--panel-soft:rgba(112,159,255,.08);--line:rgba(140,183,255,.19);--text:#f1f6ff;--muted:#a9b8d2;--primary:#58e4ff;--secondary:#a38bff;--accent:#76f1df;--shadow:0 18px 48px rgba(0,0,0,.28);background:#050a18;color:var(--text);color-scheme:dark}
+.theme-picker{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.78rem;font-weight:700;white-space:nowrap}
+.theme-select{min-width:148px;min-height:42px;padding:8px 34px 8px 12px;border:1px solid var(--line);border-radius:12px;background-color:var(--panel);color:var(--text);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.theme-select:focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 45%,transparent);outline-offset:2px}
+.theme-picker label{color:var(--muted)}
+body[data-theme="ai-studio"] .topbar{position:relative;z-index:5}
+body[data-theme="ai-studio"] .nav-links a{transition:color .18s ease}
+body[data-theme="ai-studio"] .nav-links a:hover{color:var(--primary)}
+body[data-theme="ai-studio"] .brand-mark{background:linear-gradient(145deg,#a6d9ff,#63e5ff);color:#07111f}
