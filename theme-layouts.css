@@ -1,0 +1,55 @@
+body[data-theme="editorial"]{background:#f4f1e9;color:var(--text);font-family:Inter,"Segoe UI",sans-serif}
+body[data-theme="editorial"] .topbar{border-bottom:1px solid var(--line)}
+body[data-theme="editorial"] .brand-mark{background:var(--text);color:#fff;border:0;border-radius:8px}
+body[data-theme="editorial"] .hero{background:transparent;border-radius:18px}
+body[data-theme="editorial"] .hero-copy,body[data-theme="editorial"] .profile-card,body[data-theme="editorial"] .project-card,body[data-theme="editorial"] .feature-item,body[data-theme="editorial"] .case-study-cta,body[data-theme="editorial"] .card,body[data-theme="editorial"] .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:none;backdrop-filter:none;color:var(--text)}
+body[data-theme="editorial"] .profile-card{min-height:320px}
+body[data-theme="editorial"] .profile-meta span,body[data-theme="editorial"] .case-study-cta p{color:var(--muted)}
+body[data-theme="editorial"] .profile-card .button.secondary{background:var(--panel-soft);border-color:var(--line);color:var(--text)}
+body[data-theme="editorial"] h1,body[data-theme="editorial"] .section-head h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+body[data-theme="editorial"] .gradient-text{background:none;color:var(--primary);-webkit-text-fill-color:currentColor}
+body[data-theme="editorial"] .eyebrow{border-color:color-mix(in srgb,var(--primary) 28%,transparent);background:color-mix(in srgb,var(--primary) 7%,transparent)}
+body[data-theme="editorial"] .project-icon{background:#d9efea;border-color:#c4e5df}
+body[data-theme="editorial"] .project-badge{background:#e6f2ef;border-color:#c9e4df}
+body[data-theme="editorial"] .button.primary{background:var(--text);color:#fff;box-shadow:none;border-radius:8px}
+body[data-theme="editorial"] .button.secondary{border-radius:8px}
+body[data-theme="editorial"] .cyber-scene{opacity:.14;mix-blend-mode:multiply}
+body[data-theme="editorial"] .container>.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:none}
+body[data-theme="editorial"] .card h3{color:var(--primary)}
+body[data-theme="editorial"] .stat{border-radius:10px}
+body[data-theme="ai-studio"]{background:radial-gradient(circle at 14% 10%,rgba(87,104,180,.22),transparent 30%),radial-gradient(circle at 90% 70%,rgba(57,210,235,.1),transparent 32%),#07111f;color:var(--text)}
+body[data-theme="ai-studio"] .hero{background:linear-gradient(120deg,rgba(5,9,18,.34),rgba(12,17,30,.25))}
+body[data-theme="ai-studio"] .hero-copy{background:rgba(5,9,18,.66);border-color:rgba(155,186,255,.18)}
+body[data-theme="ai-studio"] .profile-card{background:rgba(12,24,42,.86);border-color:rgba(155,186,255,.2);color:var(--text)}
+body[data-theme="ai-studio"] .profile-meta span{color:var(--muted)}
+body[data-theme="ai-studio"] .profile-card .button.secondary{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--text)}
+body[data-theme="ai-studio"] .cyber-scene{opacity:.92}
+body[data-theme="ai-studio"] .project-icon,body[data-theme="ai-studio"] .project-badge{border-color:rgba(105,229,255,.24)}
+body[data-theme="ai-studio"] .button.primary{background:linear-gradient(120deg,var(--primary),#47c9f3 48%,var(--secondary));color:#07111f}
+body[data-theme="ai-studio"] .container>.hero{background:var(--panel);border:1px solid var(--line)}
+body[data-theme="neo-brutalist"]{background:#f1eedf;color:var(--text);font-family:Arial,"Helvetica Neue",sans-serif}
+body[data-theme="neo-brutalist"] .topbar{border-bottom:2px solid var(--text)}
+body[data-theme="neo-brutalist"] .brand-mark{background:var(--secondary);color:var(--text);border:2px solid var(--text);border-radius:0}
+body[data-theme="neo-brutalist"] .hero{background:transparent;border:0;border-radius:0;overflow:visible}
+body[data-theme="neo-brutalist"] .hero-copy{background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;padding-left:8px}
+body[data-theme="neo-brutalist"] .profile-card,body[data-theme="neo-brutalist"] .project-card,body[data-theme="neo-brutalist"] .feature-item,body[data-theme="neo-brutalist"] .case-study-cta,body[data-theme="neo-brutalist"] .card,body[data-theme="neo-brutalist"] .stat{background:var(--panel);border:2px solid var(--text);border-radius:2px;box-shadow:4px 4px 0 var(--text);backdrop-filter:none;color:var(--text)}
+body[data-theme="neo-brutalist"] .profile-card{background:var(--secondary)}
+body[data-theme="neo-brutalist"] .profile-badge{background:var(--text);color:#fff;border-radius:0}
+body[data-theme="neo-brutalist"] .profile-monogram{border:2px solid var(--text);border-radius:0;background:var(--primary);color:#fff}
+body[data-theme="neo-brutalist"] h1,body[data-theme="neo-brutalist"] .section-head h2,body[data-theme="neo-brutalist"] .card h3{text-transform:uppercase;font-family:Arial,"Helvetica Neue",sans-serif;font-weight:900;letter-spacing:-.065em}
+body[data-theme="neo-brutalist"] .gradient-text{background:none;color:var(--primary);-webkit-text-fill-color:currentColor}
+body[data-theme="neo-brutalist"] .eyebrow{border:2px solid var(--text);border-radius:0;background:var(--secondary);color:var(--text)}
+body[data-theme="neo-brutalist"] .project-icon{border:2px solid var(--text);border-radius:0;background:var(--primary);color:#fff}
+body[data-theme="neo-brutalist"] .project-badge{border:2px solid var(--text);border-radius:0;background:var(--text);color:#fff}
+body[data-theme="neo-brutalist"] .tag,body[data-theme="neo-brutalist"] .project-tags span{border:1px solid var(--text);border-radius:0;background:transparent;color:var(--text)}
+body[data-theme="neo-brutalist"] .button.primary{background:var(--primary);color:#fff;border:2px solid var(--text);border-radius:0;box-shadow:4px 4px 0 var(--text)}
+body[data-theme="neo-brutalist"] .button.secondary{border:2px solid var(--text);border-radius:0;color:var(--text)}
+body[data-theme="neo-brutalist"] .cyber-scene{display:none}
+body[data-theme="neo-brutalist"] .container>.hero{background:var(--secondary);border:2px solid var(--text);border-radius:0;box-shadow:6px 6px 0 var(--text)}
+body[data-theme="neo-brutalist"] .card h3{color:var(--primary)}
+body[data-theme="neo-brutalist"] .stat{box-shadow:3px 3px 0 var(--text)}
+body[data-theme="neo-brutalist"] .project-card:nth-child(odd){transform:rotate(-.6deg)}
+body[data-theme="neo-brutalist"] .project-card:nth-child(even){transform:rotate(.6deg)}
+body[data-theme="neo-brutalist"] .project-card:hover{transform:translateY(-2px) rotate(0)}
+@media(max-width:900px){body[data-theme="neo-brutalist"] .hero{min-height:unset}body[data-theme="neo-brutalist"] .container>.hero{padding:22px}}
+@media(max-width:640px){body[data-theme="editorial"] .hero,body[data-theme="neo-brutalist"] .hero{min-height:unset}body[data-theme="neo-brutalist"] .project-card:nth-child(n){transform:none}}
