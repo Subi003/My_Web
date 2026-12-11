@@ -1,6 +1,7 @@
 const CATALOG_KEY = "repository-catalog-v1";
 const SETTINGS_KEY = "project-settings-v1";
 const SESSION_TTL = 60 * 60 * 8;
+const PASSWORD_ITERATIONS = 100000;
 const INITIAL_PASSWORD = "admin";
 
 function json(data, status = 200, extraHeaders = {}) {
@@ -70,7 +71,7 @@ async function passwordRecord(env) {
 async function passwordMatches(password, record) {
   if (record.initial) return password === record.password;
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: Uint8Array.from(atob(record.salt), (c) => c.charCodeAt(0)), iterations: 210000, hash: "SHA-256" }, key, 256);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: Uint8Array.from(atob(record.salt), (c) => c.charCodeAt(0)), iterations: Math.min(Number(record.iterations) || PASSWORD_ITERATIONS, PASSWORD_ITERATIONS), hash: "SHA-256" }, key, 256);
   const actual = [...new Uint8Array(bits)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
   return actual === record.hash;
 }
@@ -78,9 +79,10 @@ async function passwordMatches(password, record) {
 async function hashPassword(password, username) {
   const saltBytes = crypto.getRandomValues(new Uint8Array(16));
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: saltBytes, iterations: 210000, hash: "SHA-256" }, key, 256);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: saltBytes, iterations: PASSWORD_ITERATIONS, hash: "SHA-256" }, key, 256);
   return {
     username,
+    iterations: PASSWORD_ITERATIONS,
     salt: btoa(String.fromCharCode(...saltBytes)),
     hash: [...new Uint8Array(bits)].map((byte) => byte.toString(16).padStart(2, "0")).join(""),
     mustChange: false
