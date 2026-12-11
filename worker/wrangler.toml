@@ -4,7 +4,7 @@ compatibility_date = "2026-12-01"
 
 [[kv_namespaces]]
 binding = "PORTFOLIO_KV"
-id = "REPLACE_WITH_CLOUDFLARE_KV_NAMESPACE_ID"
+id = "ff928e8036074a48939f5da1b4555e7d"
 
 [triggers]
 crons = ["*/15 * * * *"]
