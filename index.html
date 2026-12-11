@@ -13,12 +13,14 @@
     .section-head{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:28px 0 14px}.section-head h2{margin:0;font-size:clamp(1.6rem,2vw,2.2rem);letter-spacing:-.04em}.section-head span{color:var(--muted);font-weight:600}.projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}.project-card{padding:24px 22px;display:flex;flex-direction:column;gap:16px}.project-top,.project-meta{display:flex;justify-content:space-between;align-items:center;gap:14px}.project-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:rgba(114,226,255,.14);border:1px solid rgba(114,226,255,.18);font-size:1.2rem}.project-badge{padding:6px 10px;border-radius:999px;background:rgba(114,226,255,.08);border:1px solid rgba(114,226,255,.18);color:var(--primary);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.project-card h3{margin:0;font-size:1.24rem}.project-card p{margin:0;color:var(--muted);line-height:1.7}.project-meta{margin-top:auto}.project-meta a{color:var(--primary);text-decoration:none;font-weight:700}.feature-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}.feature-item{padding:18px 20px;display:flex;flex-direction:column;gap:10px}.feature-item strong{font-size:1.04rem}.feature-item span{color:var(--muted);line-height:1.6}.case-study-cta{margin-top:18px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.case-study-cta h3{margin:0 0 6px;font-size:1.2rem}.case-study-cta p{margin:0;color:var(--muted)}footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:28px 0 16px;color:var(--muted);font-size:.9rem}.footer-links{display:flex;align-items:center;gap:16px}
     @media(max-width:900px){.hero{grid-template-columns:1fr;min-height:650px}.projects-grid,.feature-strip{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.cyber-scene .pulse-path,.cyber-scene .pulse-core,.cyber-scene .light{animation:none}.cyber-scene .pulse-path{stroke-dasharray:none;stroke-dashoffset:0}}@media(max-width:640px){.hero{min-height:700px}.cyber-scene{opacity:.82}.cyber-scene svg{transform:translateY(-15%) scale(1.12)}.topbar,.section-head,.case-study-cta,footer{flex-direction:column;align-items:flex-start}.nav-group{width:100%;justify-content:space-between}.nav-links{gap:12px;flex-wrap:wrap}.hero-copy,.profile-card,.project-card,.feature-item,.case-study-cta{border-radius:20px}.profile-wrap{align-items:flex-start;flex-direction:column;padding:20px 0}.profile-monogram{width:100px;height:100px;font-size:2rem}}
   </style>
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="theme-layouts.css">
 </head>
-<body>
+<body data-theme="ai-studio">
   <div class="container">
     <header class="topbar">
       <a href="#about" class="brand" aria-label="Home"><span class="brand-mark">SB</span><span>Sudhanshu</span></a>
-      <div class="nav-group"><nav class="nav-links" aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme" aria-pressed="false"></button></div>
+      <div class="nav-group"><nav class="nav-links" aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav><button class="theme-toggle" id="themeToggle" type="button" aria-label="Theme, current design: AI Studio. Activate to switch."><span>Theme</span><span class="theme-toggle-name" id="themeName" aria-live="polite">AI Studio</span></button></div>
     </header>
     <main>
       <section class="hero" id="about">
@@ -51,22 +53,6 @@
     <footer id="contact"><span>© 2026 Sudhanshu Bhardwaj</span><div class="footer-links"><a href="https://github.com/Subi003" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:programmer.cs03@gmail.com">Email</a><a href="https://wa.me/917668690613" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></footer>
   </div>
   <script src="project-filters.js"></script>
-  <script>
-    const body = document.body;
-    const themeToggle = document.getElementById('themeToggle');
-    try {
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'light') body.classList.add('light-mode');
-      themeToggle.setAttribute('aria-pressed', String(body.classList.contains('light-mode')));
-      themeToggle.addEventListener('click', () => {
-        body.classList.toggle('light-mode');
-        const isLight = body.classList.contains('light-mode');
-        themeToggle.setAttribute('aria-pressed', String(isLight));
-        localStorage.setItem('theme', isLight ? 'light' : 'dark');
-      });
-    } catch {
-      themeToggle.addEventListener('click', () => body.classList.toggle('light-mode'));
-    }
-  </script>
+  <script src="theme-switcher.js"></script>
 </body>
 </html>
