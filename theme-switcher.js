@@ -2,15 +2,14 @@
   "use strict";
 
   const themes = [
-    { id: "editorial", label: "Editorial", color: "#f4f1e9" },
-    { id: "ai-studio", label: "AI Studio", color: "#07111f" },
-    { id: "neo-brutalist", label: "Neo-brutalist", color: "#f1eedf" }
+    { id: "editorial", color: "#f4f1e9" },
+    { id: "ai-studio", color: "#050a18" },
+    { id: "neo-brutalist", color: "#f1eedf" }
   ];
   const body = document.body;
-  const button = document.getElementById("themeToggle");
-  const name = document.getElementById("themeName");
+  const select = document.getElementById("themeSelect");
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  if (!button || !name) return;
+  if (!select) return;
 
   function readSavedTheme() {
     try {
@@ -24,21 +23,17 @@
   function applyTheme(id, save = false) {
     const theme = themes.find((item) => item.id === id) || themes[1];
     body.dataset.theme = theme.id;
-    name.textContent = theme.label;
-    button.setAttribute("aria-label", `Theme. Current design: ${theme.label}. Activate to switch.`);
+    select.value = theme.id;
     if (themeColor) themeColor.content = theme.color;
     if (save) {
       try {
         window.localStorage.setItem("portfolio-theme", theme.id);
       } catch {
-        // The selected theme still works for this page when storage is unavailable.
+        // The selected theme remains active for this page if storage is unavailable.
       }
     }
   }
 
   applyTheme(readSavedTheme());
-  button.addEventListener("click", () => {
-    const current = themes.findIndex((theme) => theme.id === body.dataset.theme);
-    applyTheme(themes[(current + 1) % themes.length].id, true);
-  });
+  select.addEventListener("change", () => applyTheme(select.value, true));
 })();
