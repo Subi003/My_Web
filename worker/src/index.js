@@ -4,17 +4,15 @@ const SESSION_TTL = 60 * 60 * 8;
 const INITIAL_PASSWORD = "admin";
 
 function json(data, status = 200, extraHeaders = {}) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "content-type": "application/json; charset=utf-8",
-      "cache-control": "no-store",
-      "x-content-type-options": "nosniff",
-      "x-frame-options": "DENY",
-      "referrer-policy": "no-referrer",
-      ...extraHeaders
-    }
+  const headers = new Headers({
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "referrer-policy": "no-referrer"
   });
+  new Headers(extraHeaders).forEach((value, name) => headers.set(name, value));
+  return new Response(JSON.stringify(data), { status, headers });
 }
 
 function originAllowed(request, env) {
