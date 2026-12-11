@@ -2,14 +2,13 @@
 
 This Cloudflare Worker keeps the GitHub token and private README content off the public GitHub Pages site. It syncs every 15 minutes, keeps new public repositories visible by default, and adds private repositories to the admin library hidden by default. A private repo's summary is published only after you explicitly turn on **Show on website**.
 
-## Deploy once
+## Deployment
 
-1. Install Node.js and Wrangler: `npm install --global wrangler`, then run `wrangler login`.
-2. Create a Workers KV namespace: `wrangler kv namespace create PORTFOLIO_KV`. Copy the returned ID into `wrangler.toml` in place of `REPLACE_WITH_CLOUDFLARE_KV_NAMESPACE_ID`.
-3. From this folder, deploy with `wrangler deploy`.
-4. Add a GitHub fine-grained personal access token as a Worker secret named `GITHUB_TOKEN`. Grant it **Metadata: read-only** and **Contents: read-only** for the `Subi003` repositories. Keep the token in the Worker secret store; never add it to this repository or `api-config.js`.
-5. Add a random signing secret: `wrangler secret put SESSION_SECRET` (use a long random value, not the admin password).
-6. Copy the deployed `*.workers.dev` address into `api-config.js` as `window.PORTFOLIO_API_BASE` and publish that change to GitHub Pages.
+Cloudflare Workers Builds deploys this folder from the `main` branch. The Worker root directory is `/worker`, and Wrangler reads this folder's `wrangler.toml`. Pushes to `main` start a deployment.
+
+The deployed API base is configured in the repository's root `api-config.js`. Cloudflare stores the GitHub token and session signing secret as encrypted Worker secrets. Never commit either secret or add the GitHub token to the website.
+
+The Worker uses the `PORTFOLIO_KV` binding for the repository catalog, README cache, project settings, admin password, and sessions. The Wrangler configuration includes a 15-minute scheduled sync.
 
 The first admin login is `admin` / `admin`. The admin page requires changing this password to at least 12 characters before repository controls unlock. Sessions expire after eight hours and the login endpoint rate-limits repeated failures. Admin access tokens stay in the browser tab's session storage; the GitHub token remains server-side.
 
