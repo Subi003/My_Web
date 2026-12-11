@@ -174,7 +174,6 @@ async function syncCatalog(env) {
       owner: repo.owner.login,
       description: repo.description || "",
       summary: readme.summary || repo.description || "",
-      readme: readme.text || "",
       html_url: repo.html_url,
       homepage: repo.homepage || "",
       language: repo.language || "",
@@ -287,7 +286,11 @@ async function api(request, env) {
     try {
       const repos = await catalog(env);
       const settings = await env.PORTFOLIO_KV.get(SETTINGS_KEY, "json") || {};
-      return json({ projects: repos.map((repo) => ({ ...repo, settings: settings[repo.full_name.toLowerCase()] || {} })), syncedAt: await env.PORTFOLIO_KV.get("catalog-synced-at") }, 200, cors(request, env));
+      const projects = await Promise.all(repos.map(async (repo) => {
+        const readme = await env.PORTFOLIO_KV.get(`readme:${repo.full_name.toLowerCase()}`, "json");
+        return { ...repo, readme: readme?.text || "", settings: settings[repo.full_name.toLowerCase()] || {} };
+      }));
+      return json({ projects, syncedAt: await env.PORTFOLIO_KV.get("catalog-synced-at") }, 200, cors(request, env));
     } catch (error) { return json({ error: error.message }, 503, cors(request, env)); }
   }
 
@@ -330,3 +333,4 @@ export default {
     ctx.waitUntil(syncCatalog(env));
   }
 };
+
