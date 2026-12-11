@@ -48,3 +48,9 @@ body[data-theme="ai-studio"] .portfolio-lines{display:flex;gap:7px;margin-top:8p
 body[data-theme="ai-studio"] .portfolio-lines i{height:5px;flex:1;border-radius:4px;background:rgba(176,199,248,.34)}
 body[data-theme="ai-studio"] .portfolio-lines i:first-child{background:#8c73f2}
 body[data-theme="editorial"] .project-visual,body[data-theme="neo-brutalist"] .project-visual{display:none}
+
+body.case-study-page[data-theme="ai-studio"] .container>.hero{border-color:rgba(120,170,245,.18);background:linear-gradient(135deg,rgba(12,23,50,.96),rgba(7,13,30,.96));box-shadow:0 20px 60px rgba(0,0,0,.24)}
+body.case-study-page[data-theme="ai-studio"] .card,body.case-study-page[data-theme="ai-studio"] .stat{border-color:rgba(120,170,245,.16);background:rgba(12,22,45,.84)}
+body.case-study-page[data-theme="ai-studio"] .card h3{color:var(--primary)}
+body.case-study-page[data-theme="ai-studio"] .stat{border-radius:14px}
+body.case-study-page[data-theme="ai-studio"] .theme-select{background-color:#101b37}
