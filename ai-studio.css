@@ -58,3 +58,11 @@ body.case-study-page[data-theme="ai-studio"] .theme-select{background-color:#101
 @media(max-width:900px){.home-page[data-theme="ai-studio"] .hero{min-height:520px;padding:30px 24px}.home-page[data-theme="ai-studio"] .hero-copy{width:min(74%,620px);min-height:450px}.home-page[data-theme="ai-studio"] .projects-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.theme-picker{gap:6px}.theme-select{min-width:128px;min-height:40px}.home-page[data-theme="ai-studio"] .hero{min-height:590px;padding:22px 18px;background-image:linear-gradient(90deg,rgba(4,9,24,.94),rgba(4,9,24,.62) 72%,rgba(4,9,24,.25)),url("ai-studio-landscape.svg");background-position:center,64% center;border-radius:22px}.home-page[data-theme="ai-studio"] .hero-copy{width:100%;min-height:520px;padding:28px 8px 22px}.home-page[data-theme="ai-studio"] h1{font-size:clamp(2.7rem,12vw,4rem)}.home-page[data-theme="ai-studio"] .project-visual{height:170px}.case-study-page .topbar{flex-wrap:wrap}.case-study-page .nav-links{flex:1}}
 @media(prefers-reduced-motion:reduce){.home-page[data-theme="ai-studio"] .hero{animation:none}}
+
+body[data-theme="ai-studio"] .section-head{margin-top:36px}
+body[data-theme="ai-studio"] .section-head h2{letter-spacing:-.04em}
+body[data-theme="ai-studio"] .feature-item{border-color:rgba(120,170,245,.15)}
+body[data-theme="ai-studio"] .case-study-cta{border-color:rgba(120,170,245,.18);background:rgba(11,20,42,.88)}
+body[data-theme="ai-studio"] .theme-select option{background:#0b1530;color:#f1f6ff}
+body[data-theme="ai-studio"] .theme-select:hover{border-color:var(--primary)}
+@media(max-width:640px){body[data-theme="ai-studio"] .case-study-page .theme-select{min-width:124px}}
