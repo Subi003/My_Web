@@ -7,6 +7,10 @@
   const dashboard = $("#dashboard");
   const tokenKey = "portfolio-admin-session";
   let projects = [];
+  if (!apiBase) {
+    $("#loginForm button[type=submit]").disabled = true;
+    showNotice("#loginNotice", "Admin API is not connected yet. Deploy the Worker and set its URL in api-config.js.", true);
+  }
 
   function escapeHtml(value) {
     return String(value || "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
