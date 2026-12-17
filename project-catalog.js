@@ -5,6 +5,9 @@
   if (!grid) return;
   const section = grid.closest("section") || grid.parentElement;
   window.PORTFOLIO_CATALOG_PENDING = true;
+  const skeletonStyle=document.createElement("style"); skeletonStyle.textContent=".project-skeleton{min-height:240px;border-radius:18px;background:linear-gradient(100deg,var(--panel-soft) 20%,rgba(255,255,255,.12) 40%,var(--panel-soft) 60%);background-size:200% 100%;animation:catalog-shimmer 1.2s infinite}@keyframes catalog-shimmer{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.project-skeleton{animation:none}}";document.head.append(skeletonStyle);
+  const skeletons=Array.from({length:3},()=>{const item=element("div","project-skeleton");item.setAttribute("aria-hidden","true");return item;});
+  grid.replaceChildren(...skeletons);
   let projects = [];
   const status = element("p", "catalog-status", "Loading projects…");
   status.setAttribute("role", "status");
