@@ -101,7 +101,7 @@
     const summary = setting.description || repo.summary || repo.description || "No README summary found yet.";
     const language = [repo.language, ...(repo.topics || [])].filter(Boolean).join(" · ");
     return `<article class="project-card ${repo.private ? "private" : ""}" data-name="${escapeHtml(`${repo.full_name} ${title} ${summary}`.toLowerCase())}">
-      <div class="project-card-head"><div><h2>${escapeHtml(title)}</h2><div class="project-name">${escapeHtml(repo.full_name)}${language ? ` · ${escapeHtml(language)}` : ""}</div></div><span class="visibility-badge ${repo.private ? "private" : ""}">${repo.private ? "Private" : "Public"}</span></div>
+      <div class="project-card-head"><label><input data-bulk-select type="checkbox" aria-label="Select project"></label><div><h2>${escapeHtml(title)}</h2><div class="project-name">${escapeHtml(repo.full_name)}${language ? ` · ${escapeHtml(language)}` : ""}</div></div><span class="visibility-badge ${repo.private ? "private" : ""}">${repo.private ? "Private" : "Public"}</span></div>
       <p class="readme-summary">${escapeHtml(summary)}</p>
       <div class="project-controls">
         <label class="check-row"><input data-field="visible" type="checkbox" ${setting.visible ? "checked" : ""}> Show on website</label>
@@ -176,6 +176,24 @@
       };
     }
   });
+
+  $("#selectAllProjects").addEventListener("change",event=>$("#projectList").querySelectorAll("[data-bulk-select]").forEach(input=>{input.checked=event.target.checked;}));
+  async function bulkVisibility(visible){
+    const selected=[...$("#projectList").querySelectorAll(".project-card")].filter(card=>card.querySelector("[data-bulk-select]")?.checked);
+    if(!selected.length){showNotice("#dashboardNotice","Select at least one project first.");return;}
+    for(const card of selected){
+      const fullName=card.querySelector(".project-name")?.textContent.split(" · ")[0];
+      const repo=projects.find(item=>item.full_name===fullName); if(!repo)continue;
+      const field=name=>card.querySelector(`[data-field="${name}"]`);
+      const settings={fullName,visible,featured:field("featured").checked,priority:field("priority").value,includeLink:field("includeLink").checked,customLink:field("customLink").value,description:field("description").value};
+      await request("/admin/projects",{method:"POST",body:JSON.stringify(settings)});
+      recordActivity(`${visible?"Published":"Hid"} ${fullName}`);
+    }
+    showNotice("#dashboardNotice",`${selected.length} project(s) ${visible?"published":"hidden"}.`,false);
+    await loadProjects();
+  }
+  $("#bulkPublish").addEventListener("click",()=>bulkVisibility(true).catch(error=>showNotice("#dashboardNotice",error.message)));
+  $("#bulkHide").addEventListener("click",()=>bulkVisibility(false).catch(error=>showNotice("#dashboardNotice",error.message)));
 
   $("#syncButton").addEventListener("click", async () => {
     const button = $("#syncButton");
