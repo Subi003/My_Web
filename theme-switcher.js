@@ -52,6 +52,11 @@
   button.after(contrast);
   const contrastStyle=document.createElement("style"); contrastStyle.textContent='body[data-high-contrast="true"] { --text:#fff; --muted:#e5e7eb; --line:rgba(255,255,255,.45); }'; document.head.append(contrastStyle);
 
+
+  const scale=document.createElement("button"); scale.type="button"; scale.className="theme-toggle"; scale.textContent="Text size"; scale.setAttribute("aria-label","Increase text size");
+  let scaleLevel=0; scale.addEventListener("click",()=>{scaleLevel=(scaleLevel+1)%3;document.documentElement.style.fontSize=["100%","112.5%","125%"][scaleLevel];scale.setAttribute("aria-label",scaleLevel===2?"Reset text size":"Increase text size");});
+  button.after(scale);
+
   applyTheme(readSavedTheme());
   button.addEventListener("click", () => {
     const currentIndex = themes.findIndex((theme) => theme.id === body.dataset.theme);
