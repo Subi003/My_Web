@@ -2,8 +2,19 @@
   "use strict";
   const apiBase = (window.PORTFOLIO_API_BASE || "").replace(/\/$/, "");
   const grid = document.querySelector(".projects-grid");
-  if (!grid || !apiBase) return;
+  if (!grid) return;
+  const section = grid.closest("section") || grid.parentElement;
   window.PORTFOLIO_CATALOG_PENDING = true;
+  let projects = [];
+  const status = element("p", "catalog-status", "Loading projects…");
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  grid.before(status);
+  if (!apiBase) {
+    status.textContent = "Project catalog is temporarily unavailable.";
+    window.PORTFOLIO_CATALOG_PENDING = false;
+    return;
+  }
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -33,17 +44,40 @@
     return article;
   }
 
+  const controls = element("div", "catalog-tools");
+  const search = element("input", "catalog-search");
+  search.type = "search"; search.placeholder = "Search projects"; search.setAttribute("aria-label", "Search projects");
+  const sort = element("select", "catalog-sort"); sort.setAttribute("aria-label", "Sort projects");
+  [["featured","Featured first"],["name","Name A to Z"],["updated","Recently updated"]].forEach(([value,label]) => { const option=element("option","",label); option.value=value; sort.append(option); });
+  controls.append(search,sort); grid.before(controls);
+  function render() {
+    const query=search.value.trim().toLowerCase();
+    const visible=projects.filter(p=>`${p.name} ${p.description||""} ${p.language||""} ${(p.topics||[]).join(" ")}`.toLowerCase().includes(query));
+    visible.sort((a,b)=>sort.value==="name" ? a.name.localeCompare(b.name) : sort.value==="updated" ? String(b.updatedAt||"").localeCompare(String(a.updatedAt||"")) : Number(b.featured)-Number(a.featured));
+    grid.replaceChildren(...visible.map(card));
+    status.textContent=`${visible.length} of ${projects.length} projects`;
+    if(!visible.length) grid.append(element("p","project-filter-empty",query?"No projects match your search.":"No visible projects yet."));
+    window.dispatchEvent(new Event("portfolio:projects-ready"));
+  }
+  search.addEventListener("input",render); sort.addEventListener("change",render);
+  const cached=(()=>{try{return JSON.parse(sessionStorage.getItem("portfolio-projects")||"null")}catch{return null}})();
+  if(Array.isArray(cached)) { projects=cached; render(); }
   fetch(`${apiBase}/api/public/projects`, { headers: { Accept: "application/json" }, cache: "no-store" })
     .then((response) => { if (!response.ok) throw new Error("Project catalog is unavailable."); return response.json(); })
     .then((result) => {
       if (!Array.isArray(result.projects)) throw new Error("Project catalog has an invalid format.");
-      grid.replaceChildren(...result.projects.map(card));
-      if (!result.projects.length) {
-        const empty = element("p", "project-filter-empty", "New projects will appear here after their owner makes them visible.");
-        grid.append(empty);
+      projects = result.projects;
+      try { sessionStorage.setItem("portfolio-projects", JSON.stringify(projects)); } catch { /* Storage is optional. */ }
+      render();
+    })
+    .catch(() => {
+      if (!projects.length) {
+        status.textContent = "Could not load projects.";
+        const retry=element("button","catalog-retry","Retry");
+        retry.type="button"; retry.addEventListener("click",()=>window.location.reload());
+        status.append(" ",retry);
       }
     })
-    .catch(() => {})
     .finally(() => {
       window.PORTFOLIO_CATALOG_PENDING = false;
       window.dispatchEvent(new Event("portfolio:projects-ready"));
