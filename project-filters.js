@@ -91,7 +91,10 @@
   empty.textContent = 'No projects match your filters. Try another category or search term.';
   empty.hidden = true;
 
-  tools.append(buttonList, search, count);
+  const reset = document.createElement('button');
+  reset.className = 'project-filter-button'; reset.type = 'button'; reset.textContent = 'Clear filters';
+  reset.addEventListener('click', () => { selectedCategory = 'all'; search.value = ''; buttonList.querySelectorAll('button').forEach((item, i) => item.setAttribute('aria-pressed', String(i === 0))); updateProjects(); search.focus(); });
+  tools.append(buttonList, search, reset, count);
   sectionHeading.insertAdjacentElement('afterend', tools);
   projectsGrid.insertAdjacentElement('beforeend', empty);
 
