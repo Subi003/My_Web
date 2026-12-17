@@ -57,6 +57,11 @@
   let scaleLevel=0; scale.addEventListener("click",()=>{scaleLevel=(scaleLevel+1)%3;document.documentElement.style.fontSize=["100%","112.5%","125%"][scaleLevel];scale.setAttribute("aria-label",scaleLevel===2?"Reset text size":"Increase text size");});
   button.after(scale);
 
+
+  const printButton=document.createElement("button"); printButton.type="button"; printButton.className="theme-toggle"; printButton.textContent="Print / Save PDF"; printButton.addEventListener("click",()=>window.print());
+  button.after(printButton);
+  const printStyle=document.createElement("style"); printStyle.textContent='@media print { .theme-toggle, .project-filter-tools, .back-to-top, footer a[href="admin.html"] { display:none !important; } body { background:#fff !important; color:#111 !important; } .project-card { break-inside:avoid; box-shadow:none !important; } }'; document.head.append(printStyle);
+
   applyTheme(readSavedTheme());
   button.addEventListener("click", () => {
     const currentIndex = themes.findIndex((theme) => theme.id === body.dataset.theme);
