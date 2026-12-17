@@ -94,7 +94,10 @@
   const reset = document.createElement('button');
   reset.className = 'project-filter-button'; reset.type = 'button'; reset.textContent = 'Clear filters';
   reset.addEventListener('click', () => { selectedCategory = 'all'; search.value = ''; buttonList.querySelectorAll('button').forEach((item, i) => item.setAttribute('aria-pressed', String(i === 0))); updateProjects(); search.focus(); });
-  tools.append(buttonList, search, reset, count);
+  const viewToggle = document.createElement('button');
+  viewToggle.className = 'project-filter-button'; viewToggle.type = 'button'; viewToggle.textContent = 'List view'; viewToggle.setAttribute('aria-pressed', 'false');
+  viewToggle.addEventListener('click', () => { const list = projectsGrid.dataset.view !== 'list'; projectsGrid.dataset.view = list ? 'list' : 'grid'; viewToggle.textContent = list ? 'Grid view' : 'List view'; viewToggle.setAttribute('aria-pressed', String(list)); });
+  tools.append(buttonList, search, reset, viewToggle, count);
   sectionHeading.insertAdjacentElement('afterend', tools);
   projectsGrid.insertAdjacentElement('beforeend', empty);
 
