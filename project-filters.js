@@ -47,6 +47,10 @@
       border-radius: 18px; color: var(--muted); text-align: center; background: var(--panel-soft);
     }
     .project-card[hidden] { display: none; }
+    .projects-grid[data-view='list'] { display: grid; grid-template-columns: 1fr; }
+    .projects-grid[data-view='list'] .project-card { display: grid; grid-template-columns: minmax(140px, .35fr) 1fr; align-items: start; }
+    .projects-grid[data-view='list'] .project-card > * { grid-column: 2; }
+    .projects-grid[data-view='list'] .project-card .project-top { grid-column: 1; grid-row: 1 / span 4; }
     .back-to-top {
       position: fixed; right: max(20px, env(safe-area-inset-right));
       bottom: max(20px, env(safe-area-inset-bottom)); z-index: 20;
