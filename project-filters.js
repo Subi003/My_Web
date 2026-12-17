@@ -147,7 +147,8 @@
     const button = document.createElement('button');
     button.className = 'project-filter-button';
     button.type = 'button';
-    button.textContent = label;
+    const categoryCount = category === 'all' ? cards.length : projectData.filter((item) => item.categories.has(category)).length;
+    button.textContent = `${label} (${categoryCount})`;
     button.setAttribute('aria-pressed', String(index === 0));
     button.addEventListener('click', () => {
       selectedCategory = category;
