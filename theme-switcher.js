@@ -36,6 +36,16 @@
     }
   }
 
+
+  const projectsTarget = document.getElementById("projects");
+  if (projectsTarget) {
+    const skip = document.createElement("a"); skip.href = "#projects"; skip.textContent = "Skip to projects";
+    Object.assign(skip.style, { position:"fixed", top:"8px", left:"8px", zIndex:"1000", padding:"10px", background:"var(--panel)", color:"var(--text)", transform:"translateY(-150%)" });
+    skip.addEventListener("focus", () => { skip.style.transform="translateY(0)"; });
+    skip.addEventListener("blur", () => { skip.style.transform="translateY(-150%)"; });
+    document.body.prepend(skip);
+  }
+
   applyTheme(readSavedTheme());
   button.addEventListener("click", () => {
     const currentIndex = themes.findIndex((theme) => theme.id === body.dataset.theme);
