@@ -30,6 +30,15 @@
     return result;
   }
 
+  function recordActivity(message) {
+    const key="portfolio-admin-activity";
+    let history=[]; try { history=JSON.parse(sessionStorage.getItem(key)||"[]"); } catch {}
+    history.unshift({message,at:new Date().toISOString()}); history=history.slice(0,30);
+    try { sessionStorage.setItem(key,JSON.stringify(history)); } catch {}
+    const list=$("#activityHistoryList");
+    if(list) list.innerHTML=history.map(item=>`<li><time datetime="${escapeHtml(item.at)}">${escapeHtml(new Date(item.at).toLocaleString())}</time> — ${escapeHtml(item.message)}</li>`).join("");
+  }
+
   function showNotice(selector, text, isError = true) {
     const target = $(selector);
     target.textContent = text;
@@ -72,6 +81,7 @@
   async function showDashboard() {
     passwordPanel.hidden = true;
     dashboard.hidden = false;
+    recordActivity("Admin dashboard opened");
     await loadProjects();
   }
 
@@ -138,6 +148,7 @@
       try {
         await request("/admin/projects", { method: "POST", body: JSON.stringify(settings) });
         showNotice("#dashboardNotice", `Saved ${repo.full_name}.`, false);
+        recordActivity(`Saved settings for ${repo.full_name}`);
       } catch (error) { showNotice("#dashboardNotice", error.message); }
       finally { saveButton.disabled = false; }
     }
