@@ -96,7 +96,7 @@
       if (!projects.length) {
         status.textContent = "Could not load projects.";
         const retry=element("button","catalog-retry","Retry");
-        retry.type="button"; retry.addEventListener("click",()=>window.location.reload());
+        retry.type="button"; retry.addEventListener("click",async()=>{retry.disabled=true;status.textContent="Retrying project catalog…";try{const response=await fetch(`${apiBase}/api/public/projects`,{headers:{Accept:"application/json"},cache:"no-store"});if(!response.ok)throw new Error("Project catalog is unavailable.");const result=await response.json();if(!Array.isArray(result.projects))throw new Error("Project catalog has an invalid format.");projects=result.projects;try{sessionStorage.setItem("portfolio-projects",JSON.stringify(projects))}catch{}render();}catch{status.textContent="Could not load projects. Check your connection and try again.";status.append(" ",retry);retry.disabled=false;}});
         status.append(" ",retry);
       }
     })
