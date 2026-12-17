@@ -68,6 +68,10 @@
     const recent=(()=>{try{return JSON.parse(sessionStorage.getItem("portfolio-recent-projects")||"[]")}catch{return[]}})();
     let recentBox=document.getElementById("recentProjects");if(!recentBox){recentBox=element("section","recent-projects");recentBox.id="recentProjects";grid.after(recentBox);}
     recentBox.replaceChildren();if(recent.length){recentBox.append(element("h2","","Recently viewed"),...recent.map(item=>{const a=element("a","",item.name);a.href=item.link||"#projects";recentBox.append;return a;}));}
+    let recommendationBox=document.getElementById("recommendedProjects");if(!recommendationBox){recommendationBox=element("section","recommended-projects");recommendationBox.id="recommendedProjects";recentBox.after(recommendationBox);}
+    recommendationBox.replaceChildren();
+    const lastViewed=recent[0]&&projects.find(p=>p.name===recent[0].name);
+    if(lastViewed){const interests=new Set([lastViewed.language,...(lastViewed.topics||[])].filter(Boolean).map(x=>x.toLowerCase()));const suggestions=projects.filter(p=>p.name!==lastViewed.name&&[p.language,...(p.topics||[])].filter(Boolean).some(x=>interests.has(x.toLowerCase()))).slice(0,3);if(suggestions.length)recommendationBox.append(element("h2","","Recommended for you"),...suggestions.map(p=>{const a=element("a","",p.name);a.href=p.link||"#projects";return a;}));}
     let compareBar=document.getElementById("projectCompareBar");if(!compareBar){compareBar=element("div","project-compare-bar");compareBar.id="projectCompareBar";grid.after(compareBar);}
     compareBar.replaceChildren();
     const chosen=projects.filter(p=>selectedNames.has(p.name));
