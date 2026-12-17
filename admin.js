@@ -197,7 +197,7 @@
       const fullName=card.querySelector(".project-name")?.textContent.split(" · ")[0];
       const repo=projects.find(item=>item.full_name===fullName); if(!repo)continue;
       const field=name=>card.querySelector(`[data-field="${name}"]`);
-      const settings={fullName,visible,featured:field("featured").checked,priority:field("priority").value,includeLink:field("includeLink").checked,customLink:field("customLink").value,description:field("description").value};
+      const settings={fullName,visible,featured:field("featured").checked,priority:field("priority").value,includeLink:field("includeLink").checked,customLink:field("customLink").value,description:field("description").value,role:field("role").value,difficulty:field("difficulty").value,status:field("status").value};
       await request("/admin/projects",{method:"POST",body:JSON.stringify(settings)});
       recordActivity(`${visible?"Published":"Hid"} ${fullName}`);
     }
