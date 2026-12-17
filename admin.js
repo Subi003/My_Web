@@ -128,6 +128,12 @@
     const card = event.target.closest(".project-card");
     const repo = projects.find((item) => item.full_name === card?.querySelector(".project-name")?.textContent.split(" · ")[0]);
     if (!card || !repo) return;
+    if (event.target.closest(".preview-project")) {
+      $("#previewTitle").textContent=repo.settings?.title||repo.name;
+      $("#previewSummary").textContent=repo.settings?.description||repo.summary||repo.description||"No project summary is available.";
+      $("#previewRepoLink").href=repo.html_url||`https://github.com/${repo.full_name}`;
+      $("#projectPreview").showModal();
+    }
     if (event.target.closest(".show-readme")) {
       const panel = card.querySelector(".readme-panel");
       panel.hidden = !panel.hidden;
