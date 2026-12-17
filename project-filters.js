@@ -178,6 +178,12 @@
   });
 
   search.addEventListener('input', updateProjects);
+  document.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const target = event.target;
+    if (event.key === '/' && target?.tagName !== 'INPUT' && target?.tagName !== 'TEXTAREA') { event.preventDefault(); search.focus(); }
+    if (event.key === 'Escape' && target === search && search.value) { search.value = ''; updateProjects(); }
+  });
   updateProjects();
   };
   if (window.PORTFOLIO_CATALOG_PENDING) window.addEventListener('portfolio:projects-ready', initializeFilters, { once: true });
