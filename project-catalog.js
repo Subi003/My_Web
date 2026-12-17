@@ -5,6 +5,9 @@
   if (!grid) return;
   const section = grid.closest("section") || grid.parentElement;
   window.PORTFOLIO_CATALOG_PENDING = true;
+  const skeletonStyle=document.createElement("style"); skeletonStyle.textContent=".project-skeleton{min-height:240px;border-radius:18px;background:linear-gradient(100deg,var(--panel-soft) 20%,rgba(255,255,255,.12) 40%,var(--panel-soft) 60%);background-size:200% 100%;animation:catalog-shimmer 1.2s infinite}@keyframes catalog-shimmer{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.project-skeleton{animation:none}}";document.head.append(skeletonStyle);
+  const skeletons=Array.from({length:3},()=>{const item=element("div","project-skeleton");item.setAttribute("aria-hidden","true");return item;});
+  grid.replaceChildren(...skeletons);
   let projects = [];
   const status = element("p", "catalog-status", "Loading projects…");
   status.setAttribute("role", "status");
@@ -28,8 +31,11 @@
     const top = element("div", "project-top");
     top.append(element("div", "project-icon", project.language ? project.language.slice(0, 2).toUpperCase() : "✦"));
     top.append(element("span", "project-badge", project.featured ? "Featured" : ((project.topics || [])[0] || "Project")));
+    if(project.image){const image=element("img","project-thumbnail");image.src=project.image;image.alt=project.imageAlt||`Preview of ${project.name}`;image.loading="lazy";image.decoding="async";if(project.imageSrcset)image.srcset=project.imageSrcset;article.append(image);}
     const title = element("h3", "", project.name);
     const summary = element("p", "", project.description || "Project details coming soon.");
+    if(project.role||project.difficulty){const meta=element("p","project-meta-labels",[project.role&&`Role: ${project.role}`,project.difficulty&&`Difficulty: ${project.difficulty}`].filter(Boolean).join(" · "));article.append(meta);}
+    if(project.archived||project.status){top.append(element("span","project-status",project.status||"Archived"));}
     const tags = element("div", "project-tags");
     [project.language, ...(project.topics || []).slice(0, 3)].filter(Boolean).forEach((tag) => tags.append(element("span", "", tag)));
     const meta = element("div", "project-meta");
@@ -41,6 +47,8 @@
       meta.append(link);
     }
     article.append(top, title, summary, tags, meta);
+    article.addEventListener("click",event=>{if(!event.target.closest("a"))return;try{const history=JSON.parse(sessionStorage.getItem("portfolio-recent-projects")||"[]").filter(item=>item.name!==project.name);history.unshift({name:project.name,description:project.description||"",link:project.link||""});sessionStorage.setItem("portfolio-recent-projects",JSON.stringify(history.slice(0,5)));}catch{}});
+    const compare=element("label","project-compare");const check=element("input");check.type="checkbox";check.dataset.compareProject="true";check.value=project.name;compare.append(check,document.createTextNode(" Compare"));article.append(compare);
     return article;
   }
 
@@ -50,15 +58,29 @@
   const sort = element("select", "catalog-sort"); sort.setAttribute("aria-label", "Sort projects");
   [["featured","Featured first"],["name","Name A to Z"],["updated","Recently updated"]].forEach(([value,label]) => { const option=element("option","",label); option.value=value; sort.append(option); });
   controls.append(search,sort); grid.before(controls);
+  const selectedNames = new Set();
   function render() {
     const query=search.value.trim().toLowerCase();
     const visible=projects.filter(p=>`${p.name} ${p.description||""} ${p.language||""} ${(p.topics||[]).join(" ")}`.toLowerCase().includes(query));
     visible.sort((a,b)=>sort.value==="name" ? a.name.localeCompare(b.name) : sort.value==="updated" ? String(b.updatedAt||"").localeCompare(String(a.updatedAt||"")) : Number(b.featured)-Number(a.featured));
     grid.replaceChildren(...visible.map(card));
     status.textContent=`${visible.length} of ${projects.length} projects`;
+    const recent=(()=>{try{return JSON.parse(sessionStorage.getItem("portfolio-recent-projects")||"[]")}catch{return[]}})();
+    let recentBox=document.getElementById("recentProjects");if(!recentBox){recentBox=element("section","recent-projects");recentBox.id="recentProjects";grid.after(recentBox);}
+    recentBox.replaceChildren();if(recent.length){recentBox.append(element("h2","","Recently viewed"),...recent.map(item=>{const a=element("a","",item.name);a.href=item.link||"#projects";recentBox.append;return a;}));}
+    let recommendationBox=document.getElementById("recommendedProjects");if(!recommendationBox){recommendationBox=element("section","recommended-projects");recommendationBox.id="recommendedProjects";recentBox.after(recommendationBox);}
+    recommendationBox.replaceChildren();
+    const lastViewed=recent[0]&&projects.find(p=>p.name===recent[0].name);
+    if(lastViewed){const interests=new Set([lastViewed.language,...(lastViewed.topics||[])].filter(Boolean).map(x=>x.toLowerCase()));const suggestions=projects.filter(p=>p.name!==lastViewed.name&&[p.language,...(p.topics||[])].filter(Boolean).some(x=>interests.has(x.toLowerCase()))).slice(0,3);if(suggestions.length)recommendationBox.append(element("h2","","Recommended for you"),...suggestions.map(p=>{const a=element("a","",p.name);a.href=p.link||"#projects";return a;}));}
+    let compareBar=document.getElementById("projectCompareBar");if(!compareBar){compareBar=element("div","project-compare-bar");compareBar.id="projectCompareBar";grid.after(compareBar);}
+    compareBar.replaceChildren();
+    const chosen=projects.filter(p=>selectedNames.has(p.name));
+    if(chosen.length){compareBar.append(element("span","",`${chosen.length} selected`));const compareButton=element("button","","Compare");compareButton.type="button";compareButton.addEventListener("click",()=>{const dialog=document.createElement("dialog");const close=element("button","","Close");close.type="button";close.addEventListener("click",()=>dialog.close());dialog.append(close,...chosen.map(p=>{const section=element("section","");section.append(element("h3","",p.name),element("p","",p.description||""));return section;}));document.body.append(dialog);dialog.showModal();dialog.addEventListener("close",()=>dialog.remove(),{once:true});});compareBar.append(compareButton);}
+    grid.querySelectorAll("[data-compare-project]").forEach(input=>{input.checked=selectedNames.has(input.value);});
     if(!visible.length) grid.append(element("p","project-filter-empty",query?"No projects match your search.":"No visible projects yet."));
     window.dispatchEvent(new Event("portfolio:projects-ready"));
   }
+  grid.addEventListener("change",event=>{const input=event.target.closest("[data-compare-project]");if(!input)return;if(input.checked)selectedNames.add(input.value);else selectedNames.delete(input.value);render();});
   search.addEventListener("input",render); sort.addEventListener("change",render);
   const cached=(()=>{try{return JSON.parse(sessionStorage.getItem("portfolio-projects")||"null")}catch{return null}})();
   if(Array.isArray(cached)) { projects=cached; render(); }
@@ -74,7 +96,7 @@
       if (!projects.length) {
         status.textContent = "Could not load projects.";
         const retry=element("button","catalog-retry","Retry");
-        retry.type="button"; retry.addEventListener("click",()=>window.location.reload());
+        retry.type="button"; retry.addEventListener("click",async()=>{retry.disabled=true;status.textContent="Retrying project catalog…";try{const response=await fetch(`${apiBase}/api/public/projects`,{headers:{Accept:"application/json"},cache:"no-store"});if(!response.ok)throw new Error("Project catalog is unavailable.");const result=await response.json();if(!Array.isArray(result.projects))throw new Error("Project catalog has an invalid format.");projects=result.projects;try{sessionStorage.setItem("portfolio-projects",JSON.stringify(projects))}catch{}render();}catch{status.textContent="Could not load projects. Check your connection and try again.";status.append(" ",retry);retry.disabled=false;}});
         status.append(" ",retry);
       }
     })

@@ -47,6 +47,10 @@
       border-radius: 18px; color: var(--muted); text-align: center; background: var(--panel-soft);
     }
     .project-card[hidden] { display: none; }
+    .projects-grid[data-view='list'] { display: grid; grid-template-columns: 1fr; }
+    .projects-grid[data-view='list'] .project-card { display: grid; grid-template-columns: minmax(140px, .35fr) 1fr; align-items: start; }
+    .projects-grid[data-view='list'] .project-card > * { grid-column: 2; }
+    .projects-grid[data-view='list'] .project-card .project-top { grid-column: 1; grid-row: 1 / span 4; }
     .back-to-top {
       position: fixed; right: max(20px, env(safe-area-inset-right));
       bottom: max(20px, env(safe-area-inset-bottom)); z-index: 20;
@@ -91,7 +95,13 @@
   empty.textContent = 'No projects match your filters. Try another category or search term.';
   empty.hidden = true;
 
-  tools.append(buttonList, search, count);
+  const reset = document.createElement('button');
+  reset.className = 'project-filter-button'; reset.type = 'button'; reset.textContent = 'Clear filters';
+  reset.addEventListener('click', () => { selectedCategory = 'all'; search.value = ''; buttonList.querySelectorAll('button').forEach((item, i) => item.setAttribute('aria-pressed', String(i === 0))); updateProjects(); search.focus(); });
+  const viewToggle = document.createElement('button');
+  viewToggle.className = 'project-filter-button'; viewToggle.type = 'button'; viewToggle.textContent = 'List view'; viewToggle.setAttribute('aria-pressed', 'false');
+  viewToggle.addEventListener('click', () => { const list = projectsGrid.dataset.view !== 'list'; projectsGrid.dataset.view = list ? 'list' : 'grid'; viewToggle.textContent = list ? 'Grid view' : 'List view'; viewToggle.setAttribute('aria-pressed', String(list)); });
+  tools.append(buttonList, search, reset, viewToggle, count);
   sectionHeading.insertAdjacentElement('afterend', tools);
   projectsGrid.insertAdjacentElement('beforeend', empty);
 
@@ -125,7 +135,9 @@
     return { card, categories, searchableText };
   });
 
-  let selectedCategory = 'all';
+  const initialParams = new URLSearchParams(window.location.search);
+  let selectedCategory = filters.some((item) => item.category === initialParams.get('category')) ? initialParams.get('category') : 'all';
+  search.value = initialParams.get('q') || '';
 
   function updateProjects() {
     const query = search.value.trim().toLocaleLowerCase();
@@ -141,13 +153,19 @@
 
     empty.hidden = visibleCount > 0;
     count.textContent = `Showing ${visibleCount} of ${cards.length} project${cards.length === 1 ? '' : 's'}.`;
+    const params = new URLSearchParams(window.location.search);
+    selectedCategory === 'all' ? params.delete('category') : params.set('category', selectedCategory);
+    search.value ? params.set('q', search.value) : params.delete('q');
+    const queryString = params.toString();
+    window.history.replaceState({}, '', `${window.location.pathname}${queryString ? `?${queryString}` : ''}${window.location.hash}`);
   }
 
   filters.forEach(({ label, category }, index) => {
     const button = document.createElement('button');
     button.className = 'project-filter-button';
     button.type = 'button';
-    button.textContent = label;
+    const categoryCount = category === 'all' ? cards.length : projectData.filter((item) => item.categories.has(category)).length;
+    button.textContent = `${label} (${categoryCount})`;
     button.setAttribute('aria-pressed', String(index === 0));
     button.addEventListener('click', () => {
       selectedCategory = category;
@@ -160,6 +178,12 @@
   });
 
   search.addEventListener('input', updateProjects);
+  document.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const target = event.target;
+    if (event.key === '/' && target?.tagName !== 'INPUT' && target?.tagName !== 'TEXTAREA') { event.preventDefault(); search.focus(); }
+    if (event.key === 'Escape' && target === search && search.value) { search.value = ''; updateProjects(); }
+  });
   updateProjects();
   };
   if (window.PORTFOLIO_CATALOG_PENDING) window.addEventListener('portfolio:projects-ready', initializeFilters, { once: true });

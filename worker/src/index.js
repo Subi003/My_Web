@@ -214,6 +214,9 @@ function publicProject(repo, settings) {
     description: setting.description || repo.summary || repo.description || "",
     language: repo.language,
     topics: repo.topics,
+    role: setting.role || "",
+    difficulty: setting.difficulty || "",
+    status: setting.status || "",
     featured: Boolean(setting.featured),
     priority: Number(setting.priority) || 0,
     link: setting.includeLink === false ? "" : safeHttps(setting.customLink || repo.homepage, repo.html_url)
@@ -314,7 +317,10 @@ async function api(request, env) {
       priority: Math.max(-100, Math.min(100, Number(body.priority) || 0)),
       includeLink: Boolean(body.includeLink),
       customLink: /^https:\/\//.test(String(body.customLink || "")) ? String(body.customLink).slice(0, 500) : "",
-      description: String(body.description || old.description || "").slice(0, 500)
+      description: String(body.description || old.description || "").slice(0, 500),
+      role: String(body.role || "").slice(0, 80),
+      difficulty: ["Beginner", "Intermediate", "Advanced"].includes(body.difficulty) ? body.difficulty : "",
+      status: ["Live", "In progress", "Archived"].includes(body.status) ? body.status : ""
     };
     await env.PORTFOLIO_KV.put(SETTINGS_KEY, JSON.stringify(settings));
     return json({ ok: true, settings: settings[fullName] }, 200, cors(request, env));

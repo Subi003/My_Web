@@ -30,6 +30,15 @@
     return result;
   }
 
+  function recordActivity(message) {
+    const key="portfolio-admin-activity";
+    let history=[]; try { history=JSON.parse(sessionStorage.getItem(key)||"[]"); } catch {}
+    history.unshift({message,at:new Date().toISOString()}); history=history.slice(0,30);
+    try { sessionStorage.setItem(key,JSON.stringify(history)); } catch {}
+    const list=$("#activityHistoryList");
+    if(list) list.innerHTML=history.map(item=>`<li><time datetime="${escapeHtml(item.at)}">${escapeHtml(new Date(item.at).toLocaleString())}</time> — ${escapeHtml(item.message)}</li>`).join("");
+  }
+
   function showNotice(selector, text, isError = true) {
     const target = $(selector);
     target.textContent = text;
@@ -72,6 +81,7 @@
   async function showDashboard() {
     passwordPanel.hidden = true;
     dashboard.hidden = false;
+    recordActivity("Admin dashboard opened");
     await loadProjects();
   }
 
@@ -91,7 +101,7 @@
     const summary = setting.description || repo.summary || repo.description || "No README summary found yet.";
     const language = [repo.language, ...(repo.topics || [])].filter(Boolean).join(" · ");
     return `<article class="project-card ${repo.private ? "private" : ""}" data-name="${escapeHtml(`${repo.full_name} ${title} ${summary}`.toLowerCase())}">
-      <div class="project-card-head"><div><h2>${escapeHtml(title)}</h2><div class="project-name">${escapeHtml(repo.full_name)}${language ? ` · ${escapeHtml(language)}` : ""}</div></div><span class="visibility-badge ${repo.private ? "private" : ""}">${repo.private ? "Private" : "Public"}</span></div>
+      <div class="project-card-head"><label><input data-bulk-select type="checkbox" aria-label="Select project"></label><div><h2>${escapeHtml(title)}</h2><div class="project-name">${escapeHtml(repo.full_name)}${language ? ` · ${escapeHtml(language)}` : ""}</div></div><span class="visibility-badge ${repo.private ? "private" : ""}">${repo.private ? "Private" : "Public"}</span></div>
       <p class="readme-summary">${escapeHtml(summary)}</p>
       <div class="project-controls">
         <label class="check-row"><input data-field="visible" type="checkbox" ${setting.visible ? "checked" : ""}> Show on website</label>
@@ -100,6 +110,9 @@
         <label class="check-row"><input data-field="includeLink" type="checkbox" ${setting.includeLink !== false ? "checked" : ""}> Show project link</label>
         <label class="link-field">Custom project link (optional)<input data-field="customLink" type="text" maxlength="500" placeholder="https://…" value="${escapeHtml(setting.customLink || "")}"></label>
         <label class="link-field">Website summary<input data-field="description" type="text" maxlength="500" placeholder="Use README summary" value="${escapeHtml(setting.description || "")}"></label>
+        <label>Role<input data-field="role" type="text" maxlength="80" placeholder="e.g. Product design" value="${escapeHtml(setting.role || "")}"></label>
+        <label>Difficulty<select data-field="difficulty"><option value="">Not set</option>${["Beginner","Intermediate","Advanced"].map(value=>`<option ${setting.difficulty===value?"selected":""}>${value}</option>`).join("")}</select></label>
+        <label>Status<select data-field="status"><option value="">Not set</option>${["Live","In progress","Archived"].map(value=>`<option ${setting.status===value?"selected":""}>${value}</option>`).join("")}</select></label>
       </div>
       <div class="project-actions"><button class="secondary-button save-project" type="button">Save project</button><button class="secondary-button show-readme" type="button">Read README</button><button class="secondary-button make-video" type="button">Create README video</button></div>
       <pre class="readme-panel" hidden>${escapeHtml(repo.readme || "No README file was found.")}</pre>
@@ -118,6 +131,12 @@
     const card = event.target.closest(".project-card");
     const repo = projects.find((item) => item.full_name === card?.querySelector(".project-name")?.textContent.split(" · ")[0]);
     if (!card || !repo) return;
+    if (event.target.closest(".preview-project")) {
+      $("#previewTitle").textContent=repo.settings?.title||repo.name;
+      $("#previewSummary").textContent=repo.settings?.description||repo.summary||repo.description||"No project summary is available.";
+      $("#previewRepoLink").href=repo.html_url||`https://github.com/${repo.full_name}`;
+      $("#projectPreview").showModal();
+    }
     if (event.target.closest(".show-readme")) {
       const panel = card.querySelector(".readme-panel");
       panel.hidden = !panel.hidden;
@@ -132,12 +151,16 @@
         priority: field("priority").value,
         includeLink: field("includeLink").checked,
         customLink: field("customLink").value,
-        description: field("description").value
+        description: field("description").value,
+        role: field("role").value,
+        difficulty: field("difficulty").value,
+        status: field("status").value
       };
       saveButton.disabled = true;
       try {
         await request("/admin/projects", { method: "POST", body: JSON.stringify(settings) });
         showNotice("#dashboardNotice", `Saved ${repo.full_name}.`, false);
+        recordActivity(`Saved settings for ${repo.full_name}`);
       } catch (error) { showNotice("#dashboardNotice", error.message); }
       finally { saveButton.disabled = false; }
     }
@@ -165,6 +188,24 @@
       };
     }
   });
+
+  $("#selectAllProjects").addEventListener("change",event=>$("#projectList").querySelectorAll("[data-bulk-select]").forEach(input=>{input.checked=event.target.checked;}));
+  async function bulkVisibility(visible){
+    const selected=[...$("#projectList").querySelectorAll(".project-card")].filter(card=>card.querySelector("[data-bulk-select]")?.checked);
+    if(!selected.length){showNotice("#dashboardNotice","Select at least one project first.");return;}
+    for(const card of selected){
+      const fullName=card.querySelector(".project-name")?.textContent.split(" · ")[0];
+      const repo=projects.find(item=>item.full_name===fullName); if(!repo)continue;
+      const field=name=>card.querySelector(`[data-field="${name}"]`);
+      const settings={fullName,visible,featured:field("featured").checked,priority:field("priority").value,includeLink:field("includeLink").checked,customLink:field("customLink").value,description:field("description").value,role:field("role").value,difficulty:field("difficulty").value,status:field("status").value};
+      await request("/admin/projects",{method:"POST",body:JSON.stringify(settings)});
+      recordActivity(`${visible?"Published":"Hid"} ${fullName}`);
+    }
+    showNotice("#dashboardNotice",`${selected.length} project(s) ${visible?"published":"hidden"}.`,false);
+    await loadProjects();
+  }
+  $("#bulkPublish").addEventListener("click",()=>bulkVisibility(true).catch(error=>showNotice("#dashboardNotice",error.message)));
+  $("#bulkHide").addEventListener("click",()=>bulkVisibility(false).catch(error=>showNotice("#dashboardNotice",error.message)));
 
   $("#syncButton").addEventListener("click", async () => {
     const button = $("#syncButton");

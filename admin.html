@@ -47,10 +47,13 @@
       </div>
       <aside class="privacy-callout"><strong>Private repositories stay hidden.</strong> Turn on “Show on website” only when you intend to publish the project summary. Private repository source code and README text stay behind this admin login.</aside>
       <div class="library-toolbar"><label class="search-label">Find a project<input id="projectSearch" type="search" placeholder="Search repositories"></label><p id="projectCount" class="muted"></p></div>
+      <div class="bulk-toolbar"><label><input id="selectAllProjects" type="checkbox"> Select visible</label><button id="bulkPublish" class="secondary-button" type="button">Publish selected</button><button id="bulkHide" class="quiet-button" type="button">Hide selected</button></div>
       <div id="projectList" class="project-list" aria-live="polite"></div>
+      <details id="activityHistory"><summary>Recent admin activity</summary><ol id="activityHistoryList"></ol></details>
       <p id="dashboardNotice" class="notice" role="status"></p>
     </section>
   </main>
+  <dialog id="projectPreview" class="video-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close preview">×</button></form><p class="eyebrow">Private preview</p><h2 id="previewTitle"></h2><p id="previewSummary"></p><a id="previewRepoLink" target="_blank" rel="noopener noreferrer">Open source repository</a></dialog>
   <dialog id="videoDialog" class="video-dialog">
     <form method="dialog"><button class="dialog-close" aria-label="Close video preview">×</button></form>
     <p class="eyebrow">README video draft</p><h2 id="videoTitle">Project video</h2>
