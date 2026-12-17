@@ -46,6 +46,12 @@
     document.body.prepend(skip);
   }
 
+
+  const contrast = document.createElement("button"); contrast.type="button"; contrast.className="theme-toggle"; contrast.textContent="High contrast"; contrast.setAttribute("aria-pressed","false");
+  contrast.addEventListener("click",()=>{const on=document.body.dataset.highContrast!=="true";document.body.dataset.highContrast=String(on);contrast.setAttribute("aria-pressed",String(on));});
+  button.after(contrast);
+  const contrastStyle=document.createElement("style"); contrastStyle.textContent='body[data-high-contrast="true"] { --text:#fff; --muted:#e5e7eb; --line:rgba(255,255,255,.45); }'; document.head.append(contrastStyle);
+
   applyTheme(readSavedTheme());
   button.addEventListener("click", () => {
     const currentIndex = themes.findIndex((theme) => theme.id === body.dataset.theme);
