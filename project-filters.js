@@ -128,7 +128,9 @@
     return { card, categories, searchableText };
   });
 
-  let selectedCategory = 'all';
+  const initialParams = new URLSearchParams(window.location.search);
+  let selectedCategory = filters.some((item) => item.category === initialParams.get('category')) ? initialParams.get('category') : 'all';
+  search.value = initialParams.get('q') || '';
 
   function updateProjects() {
     const query = search.value.trim().toLocaleLowerCase();
