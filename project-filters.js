@@ -146,6 +146,11 @@
 
     empty.hidden = visibleCount > 0;
     count.textContent = `Showing ${visibleCount} of ${cards.length} project${cards.length === 1 ? '' : 's'}.`;
+    const params = new URLSearchParams(window.location.search);
+    selectedCategory === 'all' ? params.delete('category') : params.set('category', selectedCategory);
+    search.value ? params.set('q', search.value) : params.delete('q');
+    const queryString = params.toString();
+    window.history.replaceState({}, '', `${window.location.pathname}${queryString ? `?${queryString}` : ''}${window.location.hash}`);
   }
 
   filters.forEach(({ label, category }, index) => {
