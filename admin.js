@@ -110,6 +110,9 @@
         <label class="check-row"><input data-field="includeLink" type="checkbox" ${setting.includeLink !== false ? "checked" : ""}> Show project link</label>
         <label class="link-field">Custom project link (optional)<input data-field="customLink" type="text" maxlength="500" placeholder="https://…" value="${escapeHtml(setting.customLink || "")}"></label>
         <label class="link-field">Website summary<input data-field="description" type="text" maxlength="500" placeholder="Use README summary" value="${escapeHtml(setting.description || "")}"></label>
+        <label>Role<input data-field="role" type="text" maxlength="80" placeholder="e.g. Product design" value="${escapeHtml(setting.role || "")}"></label>
+        <label>Difficulty<select data-field="difficulty"><option value="">Not set</option>${["Beginner","Intermediate","Advanced"].map(value=>`<option ${setting.difficulty===value?"selected":""}>${value}</option>`).join("")}</select></label>
+        <label>Status<select data-field="status"><option value="">Not set</option>${["Live","In progress","Archived"].map(value=>`<option ${setting.status===value?"selected":""}>${value}</option>`).join("")}</select></label>
       </div>
       <div class="project-actions"><button class="secondary-button save-project" type="button">Save project</button><button class="secondary-button show-readme" type="button">Read README</button><button class="secondary-button make-video" type="button">Create README video</button></div>
       <pre class="readme-panel" hidden>${escapeHtml(repo.readme || "No README file was found.")}</pre>
@@ -148,7 +151,10 @@
         priority: field("priority").value,
         includeLink: field("includeLink").checked,
         customLink: field("customLink").value,
-        description: field("description").value
+        description: field("description").value,
+        role: field("role").value,
+        difficulty: field("difficulty").value,
+        status: field("status").value
       };
       saveButton.disabled = true;
       try {
