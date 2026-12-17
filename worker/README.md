@@ -4,7 +4,7 @@ This Cloudflare Worker keeps the GitHub token and private README content off the
 
 ## Deployment
 
-Cloudflare Workers Builds deploys this folder from the `main` branch. The Worker root directory is `/worker`, and Wrangler reads this folder's `wrangler.toml`. Pushes to `main` start a deployment.
+Cloudflare Workers Builds deploys this folder from the `main` branch. The Worker root directory is `/worker`, and Wrangler reads this folder's `wrangler.toml`. Pushes to `main` start a deployment. Production builds use `npx wrangler deploy`. Preview branch builds are disabled because preview URLs are disabled for this Worker.
 
 The deployed API base is configured in the repository's root `api-config.js`. Cloudflare stores the GitHub token and session signing secret as encrypted Worker secrets. Never commit either secret or add the GitHub token to the website.
 
