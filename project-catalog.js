@@ -31,6 +31,7 @@
     const top = element("div", "project-top");
     top.append(element("div", "project-icon", project.language ? project.language.slice(0, 2).toUpperCase() : "✦"));
     top.append(element("span", "project-badge", project.featured ? "Featured" : ((project.topics || [])[0] || "Project")));
+    if(project.image){const image=element("img","project-thumbnail");image.src=project.image;image.alt=project.imageAlt||`Preview of ${project.name}`;image.loading="lazy";image.decoding="async";if(project.imageSrcset)image.srcset=project.imageSrcset;article.append(image);}
     const title = element("h3", "", project.name);
     const summary = element("p", "", project.description || "Project details coming soon.");
     const tags = element("div", "project-tags");
