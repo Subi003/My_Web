@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07111f">
+  <link rel="manifest" href="site.webmanifest">
   <meta name="description" content="Sudhanshu Bhardwaj portfolio. Explore projects, case studies, and contact details.">
   <title>Sudhanshu Bhardwaj | Portfolio</title>
   <style>
@@ -57,5 +58,6 @@
   <script src="project-catalog.js"></script>
   <script src="project-filters.js"></script>
   <script src="theme-switcher.js?v=repo-admin-1"></script>
+  <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));</script>
 </body>
 </html>
