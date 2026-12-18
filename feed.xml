@@ -6,6 +6,12 @@
     <description>New portfolio notes and project updates.</description>
     <language>en</language>
     <item>
+      <title>New portfolio resources</title>
+      <link>https://subi003.github.io/My_Web/skills.html</link>
+      <guid>https://subi003.github.io/My_Web/skills.html#resources</guid>
+      <description>Added skills, collaboration, FAQ, accessibility, and current-focus resources.</description>
+    </item>
+    <item>
       <title>Portfolio changelog launched</title>
       <link>https://subi003.github.io/My_Web/changelog.html</link>
       <guid>https://subi003.github.io/My_Web/changelog.html#launch</guid>
