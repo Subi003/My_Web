@@ -1,0 +1,11 @@
+{
+  "name": "Sudhanshu Bhardwaj Portfolio",
+  "short_name": "Sudhanshu",
+  "description": "Portfolio, projects, and case studies by Sudhanshu Bhardwaj.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "icons": []
+}
