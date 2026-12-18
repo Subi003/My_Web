@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Sudhanshu Bhardwaj — Portfolio updates</title>
+    <link>https://subi003.github.io/My_Web/</link>
+    <description>New portfolio notes and project updates.</description>
+    <language>en</language>
+    <item>
+      <title>Portfolio changelog launched</title>
+      <link>https://subi003.github.io/My_Web/changelog.html</link>
+      <guid>https://subi003.github.io/My_Web/changelog.html#launch</guid>
+      <description>The portfolio now has a public changelog for site and project updates.</description>
+    </item>
+  </channel>
+</rss>
