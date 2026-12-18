@@ -1,0 +1,2 @@
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@media print { nav, footer a, .no-print { display: none !important; } body { background: #fff !important; color: #111 !important; } a { color: inherit; text-decoration: underline; } article, section { break-inside: avoid; } }
