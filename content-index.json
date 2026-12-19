@@ -1,0 +1,9 @@
+{
+  "pages": [
+    {"title":"Portfolio","url":"index.html","type":"home"},
+    {"title":"Skills","url":"skills.html","type":"skills"},
+    {"title":"Case studies","url":"case-study-index.html","type":"work"},
+    {"title":"Contact","url":"contact.html","type":"contact"},
+    {"title":"Changelog","url":"changelog.html","type":"updates"}
+  ]
+}
