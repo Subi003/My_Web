@@ -1,0 +1,7 @@
+/* TEAM */
+Owner: Sudhanshu Bhardwaj
+Contact: https://subi003.github.io/My_Web/contact.html
+
+/* SITE */
+Last update: 2026-12-18
+Built with semantic HTML, CSS, and JavaScript.
