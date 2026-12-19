@@ -1,0 +1,6 @@
+Project inquiry
+1. What are you trying to achieve?
+2. Who will use the result?
+3. What is the target timeline?
+4. What constraints or dependencies exist?
+5. What would make the project successful?
