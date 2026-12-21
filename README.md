@@ -44,3 +44,8 @@ The contact page prepares an email in the visitor's mail application. Visitors c
 ## Printable work brief
 
 Open [Work brief](work-brief.html) to select skills, projects, current focus, and contact information. The brief can be printed or saved as PDF using the browser print dialog, or downloaded as plain text.
+
+
+## Project planner
+
+The [project planner](project-planner.html) helps visitors outline an outcome, deliverables, timeline, and constraints. The resulting brief can be copied or downloaded for use in the contact form. Entries are kept in the current page and are not submitted automatically.
