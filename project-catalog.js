@@ -47,6 +47,7 @@
       meta.append(link);
     }
     article.append(top, title, summary, tags, meta);
+    window.addProjectLearning?.(article, project);
     article.addEventListener("click",event=>{if(!event.target.closest("a"))return;try{const history=JSON.parse(sessionStorage.getItem("portfolio-recent-projects")||"[]").filter(item=>item.name!==project.name);history.unshift({name:project.name,description:project.description||"",link:project.link||""});sessionStorage.setItem("portfolio-recent-projects",JSON.stringify(history.slice(0,5)));}catch{}});
     const compare=element("label","project-compare");const check=element("input");check.type="checkbox";check.dataset.compareProject="true";check.value=project.name;compare.append(check,document.createTextNode(" Compare"));article.append(compare);
     return article;
