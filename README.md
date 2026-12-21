@@ -77,3 +77,6 @@ The [OpsPilot AI quiz](case-quiz.html) offers four questions with scoring and ex
 
 
 The case study quiz now tracks answered questions and lets readers retry only missed questions or reset the full quiz.
+
+
+The case study quiz offers optional answer shuffling and a downloadable text report after scoring.
