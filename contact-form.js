@@ -17,7 +17,8 @@
     if(Object.values(errors).some(item=>item.textContent)){status.textContent="Please fix the highlighted fields.";return;}
     const type=document.getElementById("projectType").value;
     const subject=encodeURIComponent(`Portfolio inquiry: ${type||"Project"}`);
-    const body=encodeURIComponent(`Name: ${name}\nEmail: ${email}\nProject type: ${type||"Not selected"}\n\n${message}`);
+    const budget=document.getElementById("projectBudget").value,timeline=document.getElementById("projectTimeline").value;
+    const body=encodeURIComponent(["Name: "+name,"Email: "+email,"Project type: "+(type||"Not selected"),"Budget: "+(budget||"Not specified"),"Timeline: "+(timeline||"Not specified"),"",message].join("\n"));
     status.textContent="Your email app is opening with the message prepared.";
     window.location.href=`mailto:programmer.cs03@gmail.com?subject=${subject}&body=${body}`;
   });
