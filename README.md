@@ -90,3 +90,6 @@ Use **Share project** on a catalog card to copy a direct link. Opening it filter
 ## Glossary
 
 The [portfolio glossary](glossary.html) defines common project and design terms and supports searching and printing.
+
+
+The glossary includes an alphabetical index and direct links to individual terms.
