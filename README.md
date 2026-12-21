@@ -49,3 +49,8 @@ Open [Work brief](work-brief.html) to select skills, projects, current focus, an
 ## Project planner
 
 The [project planner](project-planner.html) helps visitors outline an outcome, deliverables, timeline, and constraints. The resulting brief can be copied or downloaded for use in the contact form. Entries are kept in the current page and are not submitted automatically.
+
+
+## Interface review checklist
+
+The [interface review checklist](interface-review.html) covers structure, interaction, layout, and interface states. Reviewers can record observations, explicitly save or restore progress on their device, and export a text report.
