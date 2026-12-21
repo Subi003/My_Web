@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Prepare a project brief before starting a portfolio collaboration.">
+  <title>Project planner | Sudhanshu Bhardwaj</title>
+  <link rel="stylesheet" href="project-planner.css">
+  <script src="project-planner.js" defer></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Portfolio navigation"><a href="index.html">← Portfolio</a><a href="contact.html">Contact</a></nav>
+  <header><p class="eyebrow">Collaboration worksheet</p><h1>Plan your project</h1>
+    <p>Outline the idea before getting in touch. Your entries stay in this page unless you copy or download them.</p></header>
+  <form id="planner">
+    <fieldset><legend>Project overview</legend>
+      <label>Project name <input name="name" maxlength="100" required placeholder="e.g. Reporting dashboard"></label>
+      <label>Project type <select name="type"><option>Product interface</option><option>Portfolio or landing page</option><option>Workflow automation</option><option>Other</option></select></label>
+      <label>Desired outcome <textarea name="outcome" rows="3" maxlength="1200" required placeholder="What should the project achieve?"></textarea></label>
+    </fieldset>
+    <fieldset><legend>Scope and timing</legend>
+      <p>Select any deliverables that apply.</p>
+      <div class="choices">
+        <label><input type="checkbox" name="deliverable" value="Discovery"> Discovery</label>
+        <label><input type="checkbox" name="deliverable" value="Wireframes"> Wireframes</label>
+        <label><input type="checkbox" name="deliverable" value="Interface design"> Interface design</label>
+        <label><input type="checkbox" name="deliverable" value="Frontend build"> Frontend build</label>
+        <label><input type="checkbox" name="deliverable" value="Testing and refinement"> Testing and refinement</label>
+      </div>
+      <label>Target timeline <select name="timeline"><option>Flexible</option><option>Within a month</option><option>1–3 months</option><option>3–6 months</option></select></label>
+      <label>Constraints or questions <textarea name="constraints" rows="3" maxlength="1200" placeholder="Optional dependencies, deadlines, or questions"></textarea></label>
+    </fieldset>
+    <div class="actions"><button type="submit">Create brief</button><button type="reset">Clear worksheet</button></div>
+  </form>
+  <section id="result" hidden aria-labelledby="resultTitle">
+    <h2 id="resultTitle">Project brief</h2><pre id="brief"></pre>
+    <div class="actions"><button id="copyBrief" type="button">Copy brief</button><button id="saveBrief" type="button">Download text</button><a href="contact.html">Open contact page</a></div>
+  </section>
+  <p id="plannerStatus" role="status"></p>
+</main>
+</body>
+</html>
