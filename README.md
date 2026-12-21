@@ -64,3 +64,8 @@ Use **Present case study** on the case study page to review the challenge, solut
 ## Portfolio guide
 
 The [portfolio guide](portfolio-guide.html) provides searchable links to projects, resources, collaboration pages, and updates.
+
+
+## Theme preview
+
+Compare the three portfolio styles on [Theme preview](theme-preview.html) and save a preferred theme on the current device.
