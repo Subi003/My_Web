@@ -9,8 +9,12 @@
     save.addEventListener("click",()=>download("project-skills.txt",project.name+"\nSkills: "+(topics.join(", ")||"Not listed")+"\n"+(project.description||"")));
     details.append(save);
     const heading=make("h4","Technology relationships");details.append(heading);
-    const diagram=make("ul");diagram.setAttribute("aria-label","Project technologies");
-    topics.forEach(topic=>diagram.append(make("li",topic)));
+    const diagram=make("div");diagram.setAttribute("aria-label","Project and associated technologies");
+    diagram.style.cssText="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0";
+    const root=make("strong",project.name);root.style.cssText="border:1px solid currentColor;border-radius:8px;padding:8px";
+    const branches=make("ul");branches.style.cssText="list-style:none;border-left:2px solid currentColor;margin:0;padding:0 0 0 14px";
+    topics.forEach(topic=>{const node=make("li",topic);node.style.cssText="border-left:12px solid currentColor;padding:4px 8px;margin:4px 0";branches.append(node);});
+    diagram.append(root,branches);
     details.append(topics.length?diagram:make("p","Technology details are not listed."));
     details.append(make("h4","Project milestones"));
     const list=make("ol");
@@ -29,6 +33,9 @@
     const stages=[["Spreadsheet","The user selects a local spreadsheet."],["Browser parsing","The browser reads worksheet rows."],["Column mapping","The user chooses location, revenue and expense columns."],["Report","The dashboard aggregates rows by location."],["CSV export","The report is downloaded as a CSV file."]];
     stages.forEach(([name,description])=>{const item=make("li"),button=make("button",name);button.type="button";button.addEventListener("click",()=>{explanation.textContent=description;});item.append(button);flow.append(item);});
     panel.append(flow,explanation);
+    const processHeading=Array.from(document.querySelectorAll("h3")).find(h=>h.textContent.trim()==="Process");
+    const processList=processHeading?.parentElement?.querySelector("ol,ul");
+    if(processList){const tracker=make("section");tracker.append(make("h2","Documented milestones"));const list=make("ol");Array.from(processList.children).forEach(item=>list.append(make("li",item.textContent.trim())));tracker.append(list);main.append(tracker);}
     panel.append(make("p","This describes the in-browser flow of the OpsPilot AI case study."));
     const examples=make("section");examples.append(make("h2","Code examples"));
     const tabs=make("div"),pre=make("pre"),code=make("code");pre.append(code);
