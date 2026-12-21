@@ -54,3 +54,8 @@ The [project planner](project-planner.html) helps visitors outline an outcome, d
 ## Interface review checklist
 
 The [interface review checklist](interface-review.html) covers structure, interaction, layout, and interface states. Reviewers can record observations, explicitly save or restore progress on their device, and export a text report.
+
+
+## Case study presentation
+
+Use **Present case study** on the case study page to review the challenge, solution, process and impact as slides. Navigate with the arrow keys or the on-screen controls.
