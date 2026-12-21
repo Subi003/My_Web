@@ -48,6 +48,7 @@
     }
     article.append(top, title, summary, tags, meta);
     window.addProjectLearning?.(article, project);
+    window.portfolioTools?.addCard(article, project);
     article.addEventListener("click",event=>{if(!event.target.closest("a"))return;try{const history=JSON.parse(sessionStorage.getItem("portfolio-recent-projects")||"[]").filter(item=>item.name!==project.name);history.unshift({name:project.name,description:project.description||"",link:project.link||""});sessionStorage.setItem("portfolio-recent-projects",JSON.stringify(history.slice(0,5)));}catch{}});
     const compare=element("label","project-compare");const check=element("input");check.type="checkbox";check.dataset.compareProject="true";check.value=project.name;compare.append(check,document.createTextNode(" Compare"));article.append(compare);
     return article;
@@ -58,13 +59,19 @@
   search.type = "search"; search.placeholder = "Search projects"; search.setAttribute("aria-label", "Search projects");
   const sort = element("select", "catalog-sort"); sort.setAttribute("aria-label", "Sort projects");
   [["featured","Featured first"],["name","Name A to Z"],["updated","Recently updated"]].forEach(([value,label]) => { const option=element("option","",label); option.value=value; sort.append(option); });
-  controls.append(search,sort); grid.before(controls);
+  const favoritesOnly=element("button","catalog-favorites","Favorites only"); favoritesOnly.type="button";favoritesOnly.setAttribute("aria-pressed","false");
+  let page=0;const pageSize=6;let onlyFavorites=false;
+  const pages=element("nav","portfolio-pages");pages.setAttribute("aria-label","Project pages");grid.after(pages);
+  controls.append(search,sort,favoritesOnly); grid.before(controls);
   const selectedNames = new Set();
   function render() {
     const query=search.value.trim().toLowerCase();
-    const visible=projects.filter(p=>`${p.name} ${p.description||""} ${p.language||""} ${(p.topics||[]).join(" ")}`.toLowerCase().includes(query));
+    const visible=projects.filter(p=>`${p.name} ${p.description||""} ${p.language||""} ${(p.topics||[]).join(" ")}`.toLowerCase().includes(query) && (!onlyFavorites || window.portfolioTools?.isFavorite(p.name)));
     visible.sort((a,b)=>sort.value==="name" ? a.name.localeCompare(b.name) : sort.value==="updated" ? String(b.updatedAt||"").localeCompare(String(a.updatedAt||"")) : Number(b.featured)-Number(a.featured));
-    grid.replaceChildren(...visible.map(card));
+    const pageCount=Math.max(1,Math.ceil(visible.length/pageSize));page=Math.min(page,pageCount-1);
+    grid.replaceChildren(...visible.slice(page*pageSize,(page+1)*pageSize).map(card));
+    pages.replaceChildren();
+    if(pageCount>1){const prev=element("button","","Previous");prev.type="button";prev.disabled=page===0;prev.addEventListener("click",()=>{page--;render();});const next=element("button","","Next");next.type="button";next.disabled=page===pageCount-1;next.addEventListener("click",()=>{page++;render();});pages.append(prev,element("span","",`Page ${page+1} of ${pageCount}`),next);}
     status.textContent=`${visible.length} of ${projects.length} projects`;
     const recent=(()=>{try{return JSON.parse(sessionStorage.getItem("portfolio-recent-projects")||"[]")}catch{return[]}})();
     let recentBox=document.getElementById("recentProjects");if(!recentBox){recentBox=element("section","recent-projects");recentBox.id="recentProjects";grid.after(recentBox);}
@@ -82,7 +89,9 @@
     window.dispatchEvent(new Event("portfolio:projects-ready"));
   }
   grid.addEventListener("change",event=>{const input=event.target.closest("[data-compare-project]");if(!input)return;if(input.checked)selectedNames.add(input.value);else selectedNames.delete(input.value);render();});
-  search.addEventListener("input",render); sort.addEventListener("change",render);
+  search.addEventListener("input",()=>{page=0;render();}); sort.addEventListener("change",()=>{page=0;render();});
+  favoritesOnly.addEventListener("click",()=>{onlyFavorites=!onlyFavorites;page=0;favoritesOnly.setAttribute("aria-pressed",String(onlyFavorites));render();});
+  window.addEventListener("portfolio:favorites-changed",()=>{if(onlyFavorites)render();});
   const cached=(()=>{try{return JSON.parse(sessionStorage.getItem("portfolio-projects")||"null")}catch{return null}})();
   if(Array.isArray(cached)) { projects=cached; render(); }
   fetch(`${apiBase}/api/public/projects`, { headers: { Accept: "application/json" }, cache: "no-store" })
