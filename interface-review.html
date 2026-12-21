@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A practical interface review checklist for product and frontend work.">
+  <title>Interface review checklist | Sudhanshu Bhardwaj</title>
+  <link rel="stylesheet" href="interface-review.css">
+  <script src="interface-review.js" defer></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Portfolio navigation"><a href="index.html">← Portfolio</a><a href="skills.html">Skills</a></nav>
+  <header><p class="eyebrow">Portfolio resource</p><h1>Interface review checklist</h1>
+    <p>Review a screen or workflow, record observations, and export your results. Progress is saved only when you choose to save it on this device.</p></header>
+  <label class="review-name">Screen or project name <input id="reviewName" maxlength="100" placeholder="Optional"></label>
+  <section aria-label="Review progress" class="progress-panel">
+    <label for="reviewProgress">Review progress</label>
+    <progress id="reviewProgress" value="0" max="12"></progress><p id="progressText" role="status">0 of 12 reviewed</p>
+  </section>
+  <form id="reviewForm">
+    <fieldset><legend>Structure and content</legend>
+      <label><input type="checkbox" value="headings"> Headings describe the content in a logical order.</label>
+      <label><input type="checkbox" value="labels"> Controls have clear labels.</label>
+      <label><input type="checkbox" value="copy"> Instructions and error messages are understandable.</label>
+    </fieldset>
+    <fieldset><legend>Interaction</legend>
+      <label><input type="checkbox" value="keyboard"> Main tasks can be completed with a keyboard.</label>
+      <label><input type="checkbox" value="focus"> Keyboard focus is visible.</label>
+      <label><input type="checkbox" value="feedback"> Actions provide clear feedback.</label>
+    </fieldset>
+    <fieldset><legend>Layout</legend>
+      <label><input type="checkbox" value="mobile"> Content fits on a narrow screen.</label>
+      <label><input type="checkbox" value="zoom"> Layout remains usable when text is enlarged.</label>
+      <label><input type="checkbox" value="contrast"> Text is readable against its background.</label>
+    </fieldset>
+    <fieldset><legend>States</legend>
+      <label><input type="checkbox" value="empty"> Empty states explain what to do next.</label>
+      <label><input type="checkbox" value="loading"> Loading states communicate progress.</label>
+      <label><input type="checkbox" value="recovery"> Errors offer a recovery path.</label>
+    </fieldset>
+    <label class="review-name">Observations <textarea id="reviewNotes" rows="4" maxlength="3000" placeholder="Record findings and follow-up tasks."></textarea></label>
+    <div class="actions">
+      <button type="button" id="saveReview">Save progress</button>
+      <button type="button" id="loadReview">Restore progress</button>
+      <button type="button" id="exportReview">Export review</button>
+      <button type="reset">Clear current review</button>
+      <button type="button" id="deleteReview">Delete saved progress</button>
+    </div>
+  </form>
+  <p id="reviewStatus" role="status"></p>
+</main>
+</body>
+</html>
