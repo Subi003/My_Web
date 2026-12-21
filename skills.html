@@ -8,11 +8,11 @@
 :root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2a;--text:#edf4ff;--muted:#b5c6d9;--line:#26384b;--accent:#72e2ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 system-ui,sans-serif}
 main{width:min(900px,calc(100% - 32px));margin:3rem auto}a{color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}h1{font-size:clamp(2rem,6vw,3.5rem)}h2{margin-top:0}.muted{color:var(--muted)}
-</style></head>
-<body><main><a href="index.html">← Portfolio</a><h1>Skills in practice</h1><p class="muted">A selection of capabilities, connected to work where they are applied.</p>
+</style><link rel="stylesheet" href="resource-pages.css"><script src="resource-pages.js" defer></script></head>
+<body><main data-resource-page="skills"><a href="index.html">← Portfolio</a><h1>Skills in practice</h1><p class="muted">A selection of capabilities, connected to work where they are applied.</p>
 <div class="grid">
-<section class="card"><h2>Product thinking</h2><p>Turn user needs into clear workflows, requirements, and measurable outcomes.</p><a href="project-case-study.html">See a case study</a></section>
-<section class="card"><h2>Frontend development</h2><p>Build responsive interfaces with semantic HTML, CSS, and JavaScript.</p><a href="index.html#projects">Browse projects</a></section>
-<section class="card"><h2>AI and automation</h2><p>Explore practical AI features and workflow tools that reduce repetitive work.</p><a href="https://github.com/Subi003/OpsPilot-AI" rel="noopener noreferrer">View OpsPilot AI</a></section>
-<section class="card"><h2>Accessibility</h2><p>Use keyboard-friendly controls, meaningful structure, and readable interfaces.</p><a href="contact.html">Discuss collaboration</a></section>
+<section class="card" data-resource-item data-tags="Product,Planning"><h2>Product thinking</h2><p>Turn user needs into clear workflows, requirements, and measurable outcomes.</p><a href="project-case-study.html">See a case study</a></section>
+<section class="card" data-resource-item data-tags="Frontend,Development"><h2>Frontend development</h2><p>Build responsive interfaces with semantic HTML, CSS, and JavaScript.</p><a href="index.html#projects">Browse projects</a></section>
+<section class="card" data-resource-item data-tags="AI,Automation"><h2>AI and automation</h2><p>Explore practical AI features and workflow tools that reduce repetitive work.</p><a href="https://github.com/Subi003/OpsPilot-AI" rel="noopener noreferrer">View OpsPilot AI</a></section>
+<section class="card" data-resource-item data-tags="Design,Accessibility"><h2>Accessibility</h2><p>Use keyboard-friendly controls, meaningful structure, and readable interfaces.</p><a href="contact.html">Discuss collaboration</a></section>
 </div></main></body></html>
