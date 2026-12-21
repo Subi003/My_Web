@@ -3,3 +3,5 @@
 #termIndex:not([hidden]){display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}#termIndex a,.term-link{border:1px solid #52677d;padding:.25rem .65rem;border-radius:.5rem}.term-link{display:inline-block;margin-top:.6rem;font-size:.85rem}#terms>div{scroll-margin-top:1rem}
 
 #noTerms{padding:1rem;border:1px dashed #52677d;border-radius:.8rem}button:disabled{opacity:.55;cursor:default}@media print{#noTerms{display:none}}
+
+.term-copy{display:block;margin-top:.65rem;font:inherit;font-size:.85rem;padding:.3rem .6rem;color:#edf4ff;background:#14293c;border:1px solid #52677d;border-radius:.5rem;cursor:pointer}#termIndex{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}#terms>div:target{outline:2px solid #72e2ff;outline-offset:2px}@media print{.term-copy,#termIndex{display:none!important}}
