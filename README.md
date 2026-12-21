@@ -39,3 +39,8 @@ The **Theme** button cycles Editorial, AI Studio, and Neo-brutalist. AI Studio i
 ## Contact inquiries
 
 The contact page prepares an email in the visitor's mail application. Visitors can optionally include a budget and timeline, preview or copy the message, and explicitly save, restore, or delete a draft in their browser's local storage. Drafts are only saved when the visitor chooses **Save draft on this device**.
+
+
+## Printable work brief
+
+Open [Work brief](work-brief.html) to select skills, projects, current focus, and contact information. The brief can be printed or saved as PDF using the browser print dialog, or downloaded as plain text.
