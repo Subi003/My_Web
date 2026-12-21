@@ -96,3 +96,6 @@ The glossary includes an alphabetical index and direct links to individual terms
 
 
 Glossary search results can be downloaded as a plain-text file using **Download visible terms**.
+
+
+Glossary term anchors and the alphabetical index work without JavaScript. When JavaScript is available, readers can copy a link to any term.
