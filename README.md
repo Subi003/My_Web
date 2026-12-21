@@ -69,3 +69,8 @@ The [portfolio guide](portfolio-guide.html) provides searchable links to project
 ## Theme preview
 
 Compare the three portfolio styles on [Theme preview](theme-preview.html) and save a preferred theme on the current device.
+
+
+## Case study quiz
+
+The [OpsPilot AI quiz](case-quiz.html) offers four questions with scoring and explanations based on the case study.
