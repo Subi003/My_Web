@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A concise, printable overview of Sudhanshu Bhardwaj's portfolio work.">
+  <title>Work brief | Sudhanshu Bhardwaj</title>
+  <link rel="stylesheet" href="work-brief.css">
+  <script src="work-brief.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav class="brief-nav" aria-label="Portfolio navigation">
+      <a href="index.html">← Portfolio</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <header>
+      <p class="eyebrow">Portfolio overview</p>
+      <h1>Sudhanshu Bhardwaj</h1>
+      <p class="subtitle">Product-minded developer and digital designer</p>
+    </header>
+    <div class="brief-tools" hidden>
+      <fieldset id="briefSections">
+        <legend>Include in brief</legend>
+        <label><input type="checkbox" value="skills" checked> Skills</label>
+        <label><input type="checkbox" value="projects" checked> Projects</label>
+        <label><input type="checkbox" value="focus" checked> Current focus</label>
+        <label><input type="checkbox" value="contact" checked> Contact</label>
+      </fieldset>
+      <div class="brief-actions">
+        <button id="printBrief" type="button">Print / save PDF</button>
+        <button id="downloadBrief" type="button">Download text</button>
+      </div>
+      <p id="briefStatus" role="status"></p>
+    </div>
+    <section data-brief-section="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>Product thinking and workflow design</li>
+        <li>Frontend development with HTML, CSS, and JavaScript</li>
+        <li>UI/UX and accessible interfaces</li>
+        <li>AI-assisted reporting and workflow automation</li>
+      </ul>
+    </section>
+    <section data-brief-section="projects">
+      <h2>Selected projects</h2>
+      <h3>OpsPilot AI</h3>
+      <p>Spreadsheet reporting and KPI tracking for business workflows.</p>
+      <p><a href="project-case-study.html">Read the case study</a></p>
+      <h3>My Web</h3>
+      <p>A personal portfolio with project discovery and customizable themes.</p>
+      <p><a href="index.html#projects">Browse the project catalog</a></p>
+    </section>
+    <section data-brief-section="focus">
+      <h2>Current focus</h2>
+      <p>Practical AI, accessible product interfaces, and reliable workflow automation.</p>
+    </section>
+    <section data-brief-section="contact">
+      <h2>Contact</h2>
+      <p><a href="mailto:programmer.cs03@gmail.com">programmer.cs03@gmail.com</a></p>
+      <p><a href="https://github.com/Subi003">github.com/Subi003</a></p>
+    </section>
+  </main>
+</body>
+</html>
