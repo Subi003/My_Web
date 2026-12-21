@@ -1,0 +1,20 @@
+(() => {
+  "use strict";
+  const form=document.getElementById("contactForm");
+  if(!form)return;
+  const fields=["contactName","contactEmail","projectType","projectBudget","projectTimeline","contactMessage"].map(id=>document.getElementById(id));
+  const status=document.getElementById("formStatus");
+  const preview=document.getElementById("inquiryPreview");
+  const output=document.getElementById("previewText");
+  const key="portfolio-contact-draft";
+  const snapshot=()=>Object.fromEntries(fields.map(field=>[field.id,field.value]));
+  const message=()=>{const [name,email,type,budget,timeline,details]=fields.map(field=>field.value.trim());return ["Name: "+name,"Email: "+email,"Project type: "+(type||"Not specified"),"Budget: "+(budget||"Not specified"),"Timeline: "+(timeline||"Not specified"),"",details].join("\n");};
+  const report=text=>{status.textContent=text;};
+  document.getElementById("previewInquiry").addEventListener("click",()=>{output.textContent=message();preview.hidden=false;report("Preview ready.");});
+  form.addEventListener("input",()=>{if(!preview.hidden)output.textContent=message();});
+  form.addEventListener("change",()=>{if(!preview.hidden)output.textContent=message();});
+  document.getElementById("saveInquiry").addEventListener("click",()=>{try{localStorage.setItem(key,JSON.stringify(snapshot()));report("Draft saved on this device.");}catch{report("Draft storage is unavailable.");}});
+  document.getElementById("restoreInquiry").addEventListener("click",()=>{try{const draft=JSON.parse(localStorage.getItem(key)||"null");if(!draft){report("No saved draft found.");return;}fields.forEach(field=>{if(typeof draft[field.id]==="string")field.value=draft[field.id];});document.getElementById("messageCount").textContent=fields[5].value.length+" / 3000";if(!preview.hidden)output.textContent=message();report("Draft restored.");}catch{report("Could not restore the draft.");}});
+  document.getElementById("clearInquiry").addEventListener("click",()=>{try{localStorage.removeItem(key);report("Saved draft deleted.");}catch{report("Could not delete the saved draft.");}});
+  document.getElementById("copyInquiry").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(message());report("Message copied.");}catch{report("Copy unavailable. Select the preview text to copy it.");}});
+})();
