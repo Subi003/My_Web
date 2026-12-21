@@ -99,3 +99,6 @@ Glossary search results can be downloaded as a plain-text file using **Download 
 
 
 Glossary term anchors and the alphabetical index work without JavaScript. When JavaScript is available, readers can copy a link to any term.
+
+
+Case study terminology links directly to glossary definitions, which link back to the case study.
