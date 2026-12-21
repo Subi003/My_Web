@@ -85,3 +85,8 @@ The case study quiz offers optional answer shuffling and a downloadable text rep
 ## Project sharing
 
 Use **Share project** on a catalog card to copy a direct link. Opening it filters the catalog to that project. A selectable link is provided when clipboard access is unavailable.
+
+
+## Glossary
+
+The [portfolio glossary](glossary.html) defines common project and design terms and supports searching and printing.
