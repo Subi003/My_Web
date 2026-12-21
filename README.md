@@ -80,3 +80,8 @@ The case study quiz now tracks answered questions and lets readers retry only mi
 
 
 The case study quiz offers optional answer shuffling and a downloadable text report after scoring.
+
+
+## Project sharing
+
+Use **Share project** on a catalog card to copy a direct link. Opening it filters the catalog to that project. A selectable link is provided when clipboard access is unavailable.
