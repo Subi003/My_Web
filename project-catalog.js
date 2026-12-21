@@ -60,9 +60,14 @@
   const sort = element("select", "catalog-sort"); sort.setAttribute("aria-label", "Sort projects");
   [["featured","Featured first"],["name","Name A to Z"],["updated","Recently updated"]].forEach(([value,label]) => { const option=element("option","",label); option.value=value; sort.append(option); });
   const favoritesOnly=element("button","catalog-favorites","Favorites only"); favoritesOnly.type="button";favoritesOnly.setAttribute("aria-pressed","false");
-  let page=0;const pageSize=6;let onlyFavorites=false;
+  let page=0;let pageSize=6;let onlyFavorites=false;
+  const size=element("select","catalog-page-size");size.setAttribute("aria-label","Projects per page");
+  [6,12,24].forEach(n=>{const option=element("option","",n+" per page");option.value=String(n);size.append(option);});
+  const reset=element("button","","Reset filters");reset.type="button";
+  const random=element("button","","Surprise me");random.type="button";
+  const exportFavorites=element("button","","Export favorites");exportFavorites.type="button";
   const pages=element("nav","portfolio-pages");pages.setAttribute("aria-label","Project pages");grid.after(pages);
-  controls.append(search,sort,favoritesOnly); grid.before(controls);
+  controls.append(search,sort,favoritesOnly,size,reset,random,exportFavorites); grid.before(controls);
   const selectedNames = new Set();
   function render() {
     const query=search.value.trim().toLowerCase();
@@ -89,6 +94,10 @@
     window.dispatchEvent(new Event("portfolio:projects-ready"));
   }
   grid.addEventListener("change",event=>{const input=event.target.closest("[data-compare-project]");if(!input)return;if(input.checked)selectedNames.add(input.value);else selectedNames.delete(input.value);render();});
+  size.addEventListener("change",()=>{pageSize=Number(size.value);page=0;render();});
+  reset.addEventListener("click",()=>{search.value="";sort.value="featured";onlyFavorites=false;favoritesOnly.setAttribute("aria-pressed","false");page=0;render();});
+  random.addEventListener("click",()=>{if(!projects.length){status.textContent="No projects available.";return;}const p=projects[Math.floor(Math.random()*projects.length)];const dialog=document.createElement("dialog");const close=element("button","","Close");close.type="button";close.addEventListener("click",()=>dialog.close());dialog.append(element("h2","",p.name),element("p","",p.description||""));if(p.link){const a=element("a","","Explore project");a.href=p.link;dialog.append(a);}dialog.append(close);document.body.append(dialog);dialog.addEventListener("close",()=>dialog.remove(),{once:true});dialog.showModal();});
+  exportFavorites.addEventListener("click",()=>{const favorites=projects.filter(p=>window.portfolioTools?.isFavorite(p.name));if(!favorites.length){status.textContent="Save a favorite before exporting.";return;}const content=favorites.map(p=>p.name+"\\n"+(p.description||"")+"\\n"+(p.link||"")).join("\\n\\n");const url=URL.createObjectURL(new Blob([content],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="favorite-projects.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
   search.addEventListener("input",()=>{page=0;render();}); sort.addEventListener("change",()=>{page=0;render();});
   favoritesOnly.addEventListener("click",()=>{onlyFavorites=!onlyFavorites;page=0;favoritesOnly.setAttribute("aria-pressed",String(onlyFavorites));render();});
   window.addEventListener("portfolio:favorites-changed",()=>{if(onlyFavorites)render();});
