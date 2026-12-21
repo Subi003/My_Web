@@ -96,7 +96,13 @@
     let compareBar=document.getElementById("projectCompareBar");if(!compareBar){compareBar=element("div","project-compare-bar");compareBar.id="projectCompareBar";grid.after(compareBar);}
     compareBar.replaceChildren();
     const chosen=projects.filter(p=>selectedNames.has(p.name));
-    if(chosen.length){compareBar.append(element("span","",`${chosen.length} selected`));const compareButton=element("button","","Compare");compareButton.type="button";compareButton.addEventListener("click",()=>{const dialog=document.createElement("dialog");const close=element("button","","Close");close.type="button";close.addEventListener("click",()=>dialog.close());dialog.append(close,...chosen.map(p=>{const section=element("section","");section.append(element("h3","",p.name),element("p","",p.description||""));return section;}));document.body.append(dialog);dialog.showModal();dialog.addEventListener("close",()=>dialog.remove(),{once:true});});compareBar.append(compareButton);}
+    if(chosen.length){
+      compareBar.append(element("span","",chosen.length+" selected"));
+      const compareButton=element("button","","Compare");compareButton.type="button";compareButton.disabled=chosen.length<2;
+      compareButton.addEventListener("click",()=>window.showProjectComparison?.(chosen));
+      const clear=element("button","","Clear selection");clear.type="button";clear.addEventListener("click",()=>{selectedNames.clear();render();});
+      compareBar.append(compareButton,clear);
+    }
     grid.querySelectorAll("[data-compare-project]").forEach(input=>{input.checked=selectedNames.has(input.value);});
     if(!visible.length) grid.append(element("p","project-filter-empty",query?"No projects match your search.":"No visible projects yet."));
     window.dispatchEvent(new Event("portfolio:projects-ready"));
