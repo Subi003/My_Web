@@ -34,3 +34,8 @@ The **Theme** button cycles Editorial, AI Studio, and Neo-brutalist. AI Studio i
 - video-generator.js — README-based WebM video creation
 - worker/src/index.js — private repository API, admin authentication, and scheduled sync
 - project-filters.js — project search and category filters
+
+
+## Contact inquiries
+
+The contact page prepares an email in the visitor's mail application. Visitors can optionally include a budget and timeline, preview or copy the message, and explicitly save, restore, or delete a draft in their browser's local storage. Drafts are only saved when the visitor chooses **Save draft on this device**.
