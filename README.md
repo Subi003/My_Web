@@ -102,3 +102,6 @@ Glossary term anchors and the alphabetical index work without JavaScript. When J
 
 
 Case study terminology links directly to glossary definitions, which link back to the case study.
+
+
+Project comparison now displays selected projects in a side-by-side table with a text download and clear-selection control.
