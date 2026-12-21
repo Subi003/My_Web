@@ -93,3 +93,6 @@ The [portfolio glossary](glossary.html) defines common project and design terms 
 
 
 The glossary includes an alphabetical index and direct links to individual terms.
+
+
+Glossary search results can be downloaded as a plain-text file using **Download visible terms**.
