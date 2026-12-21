@@ -1,0 +1,18 @@
+(() => {
+  "use strict";
+  const make=(tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;return el;};
+  window.showProjectComparison=projects=>{
+    const dialog=make("dialog");dialog.className="comparison-dialog";dialog.setAttribute("aria-label","Compare projects");
+    const close=make("button","Close");close.type="button";close.addEventListener("click",()=>dialog.close());
+    const table=make("table"),head=make("thead"),row=make("tr");row.append(make("th","Project"));
+    const fields=[["Description",p=>p.description],["Language",p=>p.language],["Topics",p=>(p.topics||[]).join(", ")],["Status",p=>p.status]];
+    fields.forEach(([label])=>{const th=make("th",label);th.scope="col";row.append(th);});head.append(row);table.append(head);
+    const body=make("tbody");projects.forEach(p=>{const tr=make("tr"),name=make("th",p.name);name.scope="row";tr.append(name);fields.forEach(([,value])=>tr.append(make("td",value(p)||"Not listed")));body.append(tr);});table.append(body);
+    const scroll=make("div");scroll.className="comparison-scroll";scroll.append(table);
+    const download=make("button","Download comparison");download.type="button";
+    download.addEventListener("click",()=>{const text=projects.map(p=>[p.name,...fields.map(([label,value])=>label+": "+(value(p)||"Not listed"))].join("\n")).join("\n\n");const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));const link=make("a");link.href=url;link.download="project-comparison.txt";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+    const actions=make("div");actions.className="comparison-actions";actions.append(download,close);
+    dialog.append(make("h2","Project comparison"),scroll,actions);document.body.append(dialog);
+    dialog.addEventListener("close",()=>dialog.remove(),{once:true});dialog.showModal();
+  };
+})();
