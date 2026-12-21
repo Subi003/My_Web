@@ -25,17 +25,28 @@
     const headings=[...main.querySelectorAll("h3")].filter(h=>["Challenge","Solution","Process","Impact"].includes(h.textContent.trim()));
     const tools=make("div");tools.className="case-reading-tools";
     const print=make("button","Print case study");print.type="button";print.addEventListener("click",()=>window.print());tools.append(print);
+    const fontLabel=make("label","Reading size ");
+    const font=make("select");[["normal","Normal"],["large","Large"],["larger","Extra large"]].forEach(([value,label])=>{const option=make("option",label);option.value=value;font.append(option);});
+    const applySize=()=>{main.style.fontSize=({normal:"",large:"1.15rem",larger:"1.3rem"})[font.value]||"";};
+    const savedSize=read("portfolio-reading-size","normal");font.value=["normal","large","larger"].includes(savedSize)?savedSize:"normal";applySize();
+    font.addEventListener("change",()=>{applySize();write("portfolio-reading-size",font.value);});fontLabel.append(font);tools.append(fontLabel);
+    const resume=make("button","Resume reading");resume.type="button";
+    const getSection=()=>{const id=read("portfolio-reading-section","");return headings.find(h=>h.id===id);};
+    resume.hidden=!getSection();resume.addEventListener("click",()=>getSection()?.scrollIntoView({behavior:"smooth"}));tools.append(resume);
     const top=main.querySelector("h1");if(top)top.parentElement.append(tools);
     const progress=make("div");progress.className="case-progress";progress.setAttribute("aria-hidden","true");document.body.append(progress);
     const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?Math.min(100,Math.max(0,window.scrollY/max*100)):100)+"%";};
     window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);update();
     headings.forEach((heading,index)=>{
       if(!heading.id)heading.id="reading-section-"+index;
+      const copy=make("button","Copy section link");copy.type="button";
+      copy.addEventListener("click",async()=>{const url=new URL(location.href);url.hash=heading.id;try{await navigator.clipboard.writeText(url.href);copy.textContent="Link copied";}catch{copy.textContent="Copy from address bar";location.hash=heading.id;}});heading.after(copy);
       const nav=make("div");nav.className="case-section-nav";
       const link=(h,label)=>{const a=make("a",label);if(!h.id)h.id="reading-section-"+headings.indexOf(h);a.href="#"+h.id;return a;};
       if(index)nav.append(link(headings[index-1],"Previous section"));
       if(index<headings.length-1)nav.append(link(headings[index+1],"Next section"));
       heading.parentElement.append(nav);
     });
+    if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){write("portfolio-reading-section",entry.target.id);resume.hidden=false;}}},{rootMargin:"-15% 0px -65% 0px"});headings.forEach(h=>observer.observe(h));}
   });
 })();
