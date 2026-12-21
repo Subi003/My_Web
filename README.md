@@ -74,3 +74,6 @@ Compare the three portfolio styles on [Theme preview](theme-preview.html) and sa
 ## Case study quiz
 
 The [OpsPilot AI quiz](case-quiz.html) offers four questions with scoring and explanations based on the case study.
+
+
+The case study quiz now tracks answered questions and lets readers retry only missed questions or reset the full quiz.
