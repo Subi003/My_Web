@@ -3,6 +3,8 @@
 <title>Case study quiz | Sudhanshu Bhardwaj</title><link rel="stylesheet" href="case-quiz.css"><script src="case-quiz.js" defer></script></head>
 <body><main><nav><a href="index.html">← Portfolio</a> <a href="project-case-study.html">Read case study</a></nav>
 <h1>OpsPilot AI knowledge quiz</h1><p>Review the case study, then test your understanding of its workflow.</p>
+<div class="quiz-progress"><label for="quizProgress">Questions answered</label><progress id="quizProgress" max="4" value="0"></progress><span id="quizCount" role="status"></span></div>
 <form id="quiz"><div id="questions"></div><button type="submit">Check answers</button><button type="reset">Try again</button></form>
 <section id="quizResult" hidden aria-live="polite"></section>
+<button id="retryMissed" type="button" hidden>Retry missed questions</button>
 <noscript><p>Enable JavaScript to use the quiz.</p></noscript></main></body></html>
