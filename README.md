@@ -59,3 +59,8 @@ The [interface review checklist](interface-review.html) covers structure, intera
 ## Case study presentation
 
 Use **Present case study** on the case study page to review the challenge, solution, process and impact as slides. Navigate with the arrow keys or the on-screen controls.
+
+
+## Portfolio guide
+
+The [portfolio guide](portfolio-guide.html) provides searchable links to projects, resources, collaboration pages, and updates.
