@@ -7,6 +7,7 @@
     const table=make("table"),head=make("thead"),row=make("tr");row.append(make("th","Project"));
     const fields=[["Description",p=>p.description],["Language",p=>p.language],["Topics",p=>(p.topics||[]).join(", ")],["Status",p=>p.status]];
     fields.forEach(([label])=>{const th=make("th",label);th.scope="col";row.append(th);});head.append(row);table.append(head);
+    const columns=[...row.children];
     const body=make("tbody");projects.forEach(p=>{const tr=make("tr"),name=make("th",p.name);name.scope="row";tr.append(name);fields.forEach(([,value])=>tr.append(make("td",value(p)||"Not listed")));body.append(tr);});table.append(body);
     const scroll=make("div");scroll.className="comparison-scroll";scroll.append(table);
     const download=make("button","Download comparison");download.type="button";
@@ -14,8 +15,14 @@
     const share=make("button","Share comparison");share.type="button";
     const fallback=make("input");fallback.hidden=true;fallback.readOnly=true;fallback.setAttribute("aria-label","Comparison link");
     share.addEventListener("click",async()=>{const url=new URL(location.href);url.searchParams.delete("project");url.searchParams.delete("compare");projects.forEach(p=>url.searchParams.append("compare",p.name));url.hash="projects";try{await navigator.clipboard.writeText(url.href);share.textContent="Link copied";}catch{fallback.value=url.href;fallback.hidden=false;fallback.focus();fallback.select();}});
-    const actions=make("div");actions.className="comparison-actions";actions.append(download,share,close,fallback);
-    dialog.append(make("h2","Project comparison"),scroll,actions);document.body.append(dialog);
+    const differences=make("input");differences.type="checkbox";
+    const differenceLabel=make("label");differenceLabel.append(differences," Show differences only");
+    differences.addEventListener("change",()=>{
+      fields.forEach(([,value],i)=>{const values=projects.map(p=>value(p)||"Not listed");const hide=differences.checked&&new Set(values).size===1;columns[i+1].hidden=hide;[...body.rows].forEach(tr=>tr.cells[i+1].hidden=hide);});
+    });
+    const print=make("button","Print comparison");print.type="button";print.addEventListener("click",()=>window.print());
+    const actions=make("div");actions.className="comparison-actions";actions.append(download,share,print,close,fallback);
+    dialog.append(make("h2","Project comparison"),differenceLabel,scroll,actions);document.body.append(dialog);
     dialog.addEventListener("close",()=>dialog.remove(),{once:true});dialog.showModal();
   };
 })();
