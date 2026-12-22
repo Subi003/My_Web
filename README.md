@@ -114,3 +114,6 @@ Project comparisons include a differences-only toggle and a print layout.
 
 
 The comparison selection tray lists selected projects and lets you remove them individually. Keyboard focus stays on the project checkbox after selection.
+
+
+Use **Export filtered projects** to download all catalog results matching the current filters, including results on other pages.
