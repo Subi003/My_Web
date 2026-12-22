@@ -88,7 +88,10 @@
     const pageCount=Math.max(1,Math.ceil(visible.length/pageSize));page=Math.min(page,pageCount-1);
     grid.replaceChildren(...visible.slice(page*pageSize,(page+1)*pageSize).map(card));
     pages.replaceChildren();
-    if(pageCount>1){const prev=element("button","","Previous");prev.type="button";prev.disabled=page===0;prev.addEventListener("click",()=>{page--;render();});const next=element("button","","Next");next.type="button";next.disabled=page===pageCount-1;next.addEventListener("click",()=>{page++;render();});pages.append(prev,element("span","",`Page ${page+1} of ${pageCount}`),next);}
+    window.renderProjectPages?.(pages,page,pageCount,visible.length,pageSize,nextPage=>{
+      page=Math.max(0,Math.min(pageCount-1,nextPage));render();
+      (pages.querySelector("select")||search).focus();
+    });
     status.textContent=`${visible.length} of ${projects.length} projects`;
     const recent=(()=>{try{return JSON.parse(sessionStorage.getItem("portfolio-recent-projects")||"[]")}catch{return[]}})();
     let recentBox=document.getElementById("recentProjects");if(!recentBox){recentBox=element("section","recent-projects");recentBox.id="recentProjects";grid.after(recentBox);}
