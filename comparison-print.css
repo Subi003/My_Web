@@ -1,0 +1,10 @@
+.comparison-dialog [hidden]{display:none!important}
+@media print{
+  body:has(.comparison-dialog[open]) > *{display:none!important}
+  body:has(.comparison-dialog[open]) > .comparison-dialog[open]{display:block!important;position:absolute;inset:0;width:100%;max-width:none;max-height:none;overflow:visible;margin:0;padding:0;border:0;background:white;color:black}
+  .comparison-dialog::backdrop{display:none}
+  .comparison-dialog .comparison-actions,.comparison-dialog > label{display:none!important}
+  .comparison-dialog .comparison-scroll{overflow:visible}
+  .comparison-dialog table{font-size:10pt}
+  .comparison-dialog th,.comparison-dialog td{border:1px solid #777;overflow-wrap:anywhere}
+}
