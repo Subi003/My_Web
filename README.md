@@ -105,3 +105,6 @@ Case study terminology links directly to glossary definitions, which link back t
 
 
 Project comparison now displays selected projects in a side-by-side table with a text download and clear-selection control.
+
+
+Use **Share comparison** in the comparison dialog to copy a link that preselects the same projects in the catalog.
