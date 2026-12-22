@@ -117,3 +117,6 @@ The comparison selection tray lists selected projects and lets you remove them i
 
 
 Use **Export filtered projects** to download all catalog results matching the current filters, including results on other pages.
+
+
+Catalog pagination includes a page selector and the range of results currently displayed.
