@@ -108,3 +108,6 @@ Project comparison now displays selected projects in a side-by-side table with a
 
 
 Use **Share comparison** in the comparison dialog to copy a link that preselects the same projects in the catalog.
+
+
+Project comparisons include a differences-only toggle and a print layout.
