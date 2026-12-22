@@ -97,18 +97,15 @@
     let compareBar=document.getElementById("projectCompareBar");if(!compareBar){compareBar=element("div","project-compare-bar");compareBar.id="projectCompareBar";grid.after(compareBar);}
     compareBar.replaceChildren();
     const chosen=projects.filter(p=>selectedNames.has(p.name));
-    if(chosen.length){
-      compareBar.append(element("span","",chosen.length+" selected"));
-      const compareButton=element("button","","Compare");compareButton.type="button";compareButton.disabled=chosen.length<2;
-      compareButton.addEventListener("click",()=>window.showProjectComparison?.(chosen));
-      const clear=element("button","","Clear selection");clear.type="button";clear.addEventListener("click",()=>{selectedNames.clear();clearComparisonUrl();render();});
-      compareBar.append(compareButton,clear);
-    }
+    window.renderComparisonSelection?.(compareBar,chosen,
+      name=>{selectedNames.delete(name);clearComparisonUrl();render();(compareBar.querySelector("button")||search).focus();},
+      ()=>{selectedNames.clear();clearComparisonUrl();render();search.focus();},
+      ()=>window.showProjectComparison?.(chosen));
     grid.querySelectorAll("[data-compare-project]").forEach(input=>{input.checked=selectedNames.has(input.value);});
     if(!visible.length) grid.append(element("p","project-filter-empty",query?"No projects match your search.":"No visible projects yet."));
     window.dispatchEvent(new Event("portfolio:projects-ready"));
   }
-  grid.addEventListener("change",event=>{const input=event.target.closest("[data-compare-project]");if(!input)return;clearComparisonUrl();if(input.checked)selectedNames.add(input.value);else selectedNames.delete(input.value);render();});
+  grid.addEventListener("change",event=>{const input=event.target.closest("[data-compare-project]");if(!input)return;clearComparisonUrl();if(input.checked)selectedNames.add(input.value);else selectedNames.delete(input.value);const name=input.value;render();[...grid.querySelectorAll("[data-compare-project]")].find(el=>el.value===name)?.focus();});
   size.addEventListener("change",()=>{pageSize=Number(size.value);page=0;render();});
   reset.addEventListener("click",()=>{clearShared();search.value="";sort.value="featured";onlyFavorites=false;favoritesOnly.setAttribute("aria-pressed","false");page=0;render();});
   random.addEventListener("click",()=>{if(!projects.length){status.textContent="No projects available.";return;}const p=projects[Math.floor(Math.random()*projects.length)];const dialog=document.createElement("dialog");const close=element("button","","Close");close.type="button";close.addEventListener("click",()=>dialog.close());dialog.append(element("h2","",p.name),element("p","",p.description||""));if(p.link){const a=element("a","","Explore project");a.href=p.link;dialog.append(a);}dialog.append(close);document.body.append(dialog);dialog.addEventListener("close",()=>dialog.remove(),{once:true});dialog.showModal();});
