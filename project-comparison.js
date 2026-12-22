@@ -11,7 +11,10 @@
     const scroll=make("div");scroll.className="comparison-scroll";scroll.append(table);
     const download=make("button","Download comparison");download.type="button";
     download.addEventListener("click",()=>{const text=projects.map(p=>[p.name,...fields.map(([label,value])=>label+": "+(value(p)||"Not listed"))].join("\n")).join("\n\n");const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));const link=make("a");link.href=url;link.download="project-comparison.txt";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-    const actions=make("div");actions.className="comparison-actions";actions.append(download,close);
+    const share=make("button","Share comparison");share.type="button";
+    const fallback=make("input");fallback.hidden=true;fallback.readOnly=true;fallback.setAttribute("aria-label","Comparison link");
+    share.addEventListener("click",async()=>{const url=new URL(location.href);url.searchParams.delete("project");url.searchParams.delete("compare");projects.forEach(p=>url.searchParams.append("compare",p.name));url.hash="projects";try{await navigator.clipboard.writeText(url.href);share.textContent="Link copied";}catch{fallback.value=url.href;fallback.hidden=false;fallback.focus();fallback.select();}});
+    const actions=make("div");actions.className="comparison-actions";actions.append(download,share,close,fallback);
     dialog.append(make("h2","Project comparison"),scroll,actions);document.body.append(dialog);
     dialog.addEventListener("close",()=>dialog.remove(),{once:true});dialog.showModal();
   };
