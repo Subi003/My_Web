@@ -75,13 +75,16 @@
   const random=element("button","","Surprise me");random.type="button";
   const exportFavorites=element("button","","Export favorites");exportFavorites.type="button";
   const pages=element("nav","portfolio-pages");pages.setAttribute("aria-label","Project pages");grid.after(pages);
-  controls.append(search,sort,favoritesOnly,size,reset,random,exportFavorites); grid.before(controls);
+  const exportCatalog=element("button","","Export filtered projects");exportCatalog.type="button";exportCatalog.disabled=true;
+  let filteredProjects=[];exportCatalog.addEventListener("click",()=>window.downloadProjectCatalog?.(filteredProjects));
+  controls.append(search,sort,favoritesOnly,size,reset,random,exportFavorites,exportCatalog); grid.before(controls);
   const selectedNames = new Set(new URL(location.href).searchParams.getAll("compare"));
   function clearComparisonUrl(){const url=new URL(location.href);if(!url.searchParams.has("compare"))return;url.searchParams.delete("compare");history.replaceState(history.state,"",url);}
   function render() {
     const query=search.value.trim().toLowerCase();
     const visible=projects.filter(p=>`${p.name} ${p.description||""} ${p.language||""} ${(p.topics||[]).join(" ")}`.toLowerCase().includes(query) && (!sharedProject || p.name===sharedProject) && (!onlyFavorites || window.portfolioTools?.isFavorite(p.name)));
     visible.sort((a,b)=>sort.value==="name" ? a.name.localeCompare(b.name) : sort.value==="updated" ? String(b.updatedAt||"").localeCompare(String(a.updatedAt||"")) : Number(b.featured)-Number(a.featured));
+    filteredProjects=visible;exportCatalog.disabled=!visible.length;
     const pageCount=Math.max(1,Math.ceil(visible.length/pageSize));page=Math.min(page,pageCount-1);
     grid.replaceChildren(...visible.slice(page*pageSize,(page+1)*pageSize).map(card));
     pages.replaceChildren();
