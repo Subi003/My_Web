@@ -111,3 +111,6 @@ Use **Share comparison** in the comparison dialog to copy a link that preselects
 
 
 Project comparisons include a differences-only toggle and a print layout.
+
+
+The comparison selection tray lists selected projects and lets you remove them individually. Keyboard focus stays on the project checkbox after selection.
