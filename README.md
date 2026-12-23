@@ -129,3 +129,6 @@ Press Enter in catalog search to keep up to five recent searches for the current
 
 
 Catalog search highlights matching text in project titles and descriptions.
+
+
+The catalog can be filtered by programming language. **Reset filters** clears the language selection.
