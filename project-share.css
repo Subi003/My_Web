@@ -10,3 +10,5 @@
 .catalog-reset-display{font:inherit;padding:.45rem .75rem;border:1px solid var(--line,#52677d);border-radius:.5rem;cursor:pointer}.catalog-reset-display:focus-visible{outline:3px solid #72e2ff;outline-offset:2px}
 
 .clear-search-history{font:inherit;padding:.4rem .7rem;border:1px solid var(--line,#52677d);border-radius:.5rem;cursor:pointer}.clear-search-history[hidden]{display:none!important}
+
+.project-card mark{background:#a7e9ff;color:#07111f;border-radius:.15em;padding:0 .08em}@media print{.project-card mark{background:transparent;color:inherit}}
