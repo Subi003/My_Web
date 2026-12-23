@@ -8,3 +8,5 @@
 .portfolio-pages{display:flex;align-items:center;justify-content:center;gap:.75rem;flex-wrap:wrap;margin:1rem 0}.portfolio-pages select,.portfolio-pages button{font:inherit;padding:.45rem .75rem;border:1px solid var(--line,#52677d);border-radius:.5rem}.portfolio-pages span{color:var(--muted,inherit)}
 
 .catalog-reset-display{font:inherit;padding:.45rem .75rem;border:1px solid var(--line,#52677d);border-radius:.5rem;cursor:pointer}.catalog-reset-display:focus-visible{outline:3px solid #72e2ff;outline-offset:2px}
+
+.clear-search-history{font:inherit;padding:.4rem .7rem;border:1px solid var(--line,#52677d);border-radius:.5rem;cursor:pointer}.clear-search-history[hidden]{display:none!important}
