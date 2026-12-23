@@ -123,3 +123,6 @@ Catalog pagination includes a page selector and the range of results currently d
 
 
 Catalog sort order and page size are saved on the current device. Use **Reset display** to restore the defaults.
+
+
+Press Enter in catalog search to keep up to five recent searches for the current browser session. Use **Clear recent searches** to remove them.
