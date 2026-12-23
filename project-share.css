@@ -14,3 +14,5 @@
 .project-card mark{background:#a7e9ff;color:#07111f;border-radius:.15em;padding:0 .08em}@media print{.project-card mark{background:transparent;color:inherit}}
 
 .catalog-language{font:inherit;padding:.45rem .75rem;border:1px solid var(--line,#52677d);border-radius:.5rem;background:var(--panel,#0d1b2a);color:var(--text,#edf4ff)}.catalog-language:focus-visible{outline:3px solid #72e2ff;outline-offset:2px}
+
+.catalog-topic{font:inherit;padding:.45rem .75rem;border:1px solid var(--line,#52677d);border-radius:.5rem;background:var(--panel,#0d1b2a);color:var(--text,#edf4ff)}.catalog-topic:focus-visible{outline:3px solid #72e2ff;outline-offset:2px}
