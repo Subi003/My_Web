@@ -82,16 +82,18 @@
   const pages=element("nav","portfolio-pages");pages.setAttribute("aria-label","Project pages");grid.after(pages);
   const exportCatalog=element("button","","Export filtered projects");exportCatalog.type="button";exportCatalog.disabled=true;
   let filteredProjects=[];exportCatalog.addEventListener("click",()=>window.downloadProjectCatalog?.(filteredProjects));
+  const topicFilter=window.createTopicFilter?.(()=>{page=0;render();});
   const languageFilter=window.createLanguageFilter?.(()=>{page=0;render();});
   if(languageFilter)controls.append(languageFilter.element);
+  if(topicFilter)controls.append(topicFilter.element);
   controls.append(search,sort,favoritesOnly,size,resetDisplay,reset,random,exportFavorites,exportCatalog); grid.before(controls);
   window.attachCatalogSearchHistory?.(search,controls);
   const selectedNames = new Set(new URL(location.href).searchParams.getAll("compare"));
   function clearComparisonUrl(){const url=new URL(location.href);if(!url.searchParams.has("compare"))return;url.searchParams.delete("compare");history.replaceState(history.state,"",url);}
   function render() {
-    languageFilter?.update(projects);
+    languageFilter?.update(projects);topicFilter?.update(projects);
     const query=search.value.trim().toLowerCase();
-    const visible=projects.filter(p=>`${p.name} ${p.description||""} ${p.language||""} ${(p.topics||[]).join(" ")}`.toLowerCase().includes(query) && (!sharedProject || p.name===sharedProject) && (!languageFilter || languageFilter.matches(p)) && (!onlyFavorites || window.portfolioTools?.isFavorite(p.name)));
+    const visible=projects.filter(p=>`${p.name} ${p.description||""} ${p.language||""} ${(p.topics||[]).join(" ")}`.toLowerCase().includes(query) && (!sharedProject || p.name===sharedProject) && (!topicFilter || topicFilter.matches(p)) && (!languageFilter || languageFilter.matches(p)) && (!onlyFavorites || window.portfolioTools?.isFavorite(p.name)));
     visible.sort((a,b)=>sort.value==="name" ? a.name.localeCompare(b.name) : sort.value==="updated" ? String(b.updatedAt||"").localeCompare(String(a.updatedAt||"")) : Number(b.featured)-Number(a.featured));
     filteredProjects=visible;exportCatalog.disabled=!visible.length;
     const pageCount=Math.max(1,Math.ceil(visible.length/pageSize));page=Math.min(page,pageCount-1);
@@ -122,7 +124,7 @@
   }
   grid.addEventListener("change",event=>{const input=event.target.closest("[data-compare-project]");if(!input)return;clearComparisonUrl();if(input.checked)selectedNames.add(input.value);else selectedNames.delete(input.value);const name=input.value;render();[...grid.querySelectorAll("[data-compare-project]")].find(el=>el.value===name)?.focus();});
   size.addEventListener("change",()=>{pageSize=Number(size.value);saveDisplay();page=0;render();});
-  reset.addEventListener("click",()=>{languageFilter?.reset();clearShared();search.value="";onlyFavorites=false;favoritesOnly.setAttribute("aria-pressed","false");page=0;render();});
+  reset.addEventListener("click",()=>{topicFilter?.reset();languageFilter?.reset();clearShared();search.value="";onlyFavorites=false;favoritesOnly.setAttribute("aria-pressed","false");page=0;render();});
   random.addEventListener("click",()=>{if(!projects.length){status.textContent="No projects available.";return;}const p=projects[Math.floor(Math.random()*projects.length)];const dialog=document.createElement("dialog");const close=element("button","","Close");close.type="button";close.addEventListener("click",()=>dialog.close());dialog.append(element("h2","",p.name),element("p","",p.description||""));if(p.link){const a=element("a","","Explore project");a.href=p.link;dialog.append(a);}dialog.append(close);document.body.append(dialog);dialog.addEventListener("close",()=>dialog.remove(),{once:true});dialog.showModal();});
   exportFavorites.addEventListener("click",()=>{const favorites=projects.filter(p=>window.portfolioTools?.isFavorite(p.name));if(!favorites.length){status.textContent="Save a favorite before exporting.";return;}const content=favorites.map(p=>p.name+"\n"+(p.description||"")+"\n"+(p.link||"")).join("\n\n");const url=URL.createObjectURL(new Blob([content],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="favorite-projects.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
   search.addEventListener("input",()=>{clearShared();page=0;render();});
