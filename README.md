@@ -120,3 +120,6 @@ Use **Export filtered projects** to download all catalog results matching the cu
 
 
 Catalog pagination includes a page selector and the range of results currently displayed.
+
+
+Catalog sort order and page size are saved on the current device. Use **Reset display** to restore the defaults.
