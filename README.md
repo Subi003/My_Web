@@ -126,3 +126,6 @@ Catalog sort order and page size are saved on the current device. Use **Reset di
 
 
 Press Enter in catalog search to keep up to five recent searches for the current browser session. Use **Clear recent searches** to remove them.
+
+
+Catalog search highlights matching text in project titles and descriptions.
