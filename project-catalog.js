@@ -37,6 +37,7 @@
     if(project.image){const image=element("img","project-thumbnail");image.src=project.image;image.alt=project.imageAlt||`Preview of ${project.name}`;image.loading="lazy";image.decoding="async";if(project.imageSrcset)image.srcset=project.imageSrcset;article.append(image);}
     const title = element("h3", "", project.name);
     const summary = element("p", "", project.description || "Project details coming soon.");
+    window.highlightProjectText?.(title,search.value);window.highlightProjectText?.(summary,search.value);
     if(project.role||project.difficulty){const meta=element("p","project-meta-labels",[project.role&&`Role: ${project.role}`,project.difficulty&&`Difficulty: ${project.difficulty}`].filter(Boolean).join(" · "));article.append(meta);}
     if(project.archived||project.status){top.append(element("span","project-status",project.status||"Archived"));}
     const tags = element("div", "project-tags");
