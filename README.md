@@ -132,3 +132,6 @@ Catalog search highlights matching text in project titles and descriptions.
 
 
 The catalog can be filtered by programming language. **Reset filters** clears the language selection.
+
+
+The catalog also supports filtering by topic. Topic counts show the number of public projects carrying each tag.
