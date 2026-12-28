@@ -11,6 +11,6 @@
       select.value=selected;
     }
     select.addEventListener("change",()=>{selected=select.value;onChange();});
-    return {element:select,update,matches:project=>!selected||project.language===selected,reset(){selected="";select.value="";}};
+    return {element:select,update,set(value){selected=typeof value==="string"?value:"";},matches:project=>!selected||project.language===selected,reset(){selected="";select.value="";}};
   };
 })();
