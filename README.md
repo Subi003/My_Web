@@ -141,3 +141,6 @@ Filter catalog projects by their listed status. Status counts cover the public c
 
 
 Active catalog filters appear as removable chips. Remove a search, language, topic, status, or favorites filter individually.
+
+
+Use **Share filters** to copy a link that restores catalog search, language, topic, and status selections. Personal favorites are not included.
