@@ -90,11 +90,20 @@
   if(statusFilter)controls.append(statusFilter.element);
   controls.append(search,sort,favoritesOnly,size,resetDisplay,reset,random,exportFavorites,exportCatalog); grid.before(controls);
   window.attachCatalogSearchHistory?.(search,controls);
+  const renderActiveFilters=window.createActiveFilters?.(controls);
   const selectedNames = new Set(new URL(location.href).searchParams.getAll("compare"));
   function clearComparisonUrl(){const url=new URL(location.href);if(!url.searchParams.has("compare"))return;url.searchParams.delete("compare");history.replaceState(history.state,"",url);}
   function render() {
     languageFilter?.update(projects);topicFilter?.update(projects);statusFilter?.update(projects);
     const query=search.value.trim().toLowerCase();
+    const chips=[];
+    const refresh=()=>{page=0;render();};
+    if(query)chips.push({label:"Search: "+search.value.trim(),remove:()=>{clearShared();search.value="";refresh();}});
+    if(languageFilter?.element.value)chips.push({label:"Language: "+languageFilter.element.value,remove:()=>{languageFilter.reset();refresh();}});
+    if(topicFilter?.element.value)chips.push({label:"Topic: "+topicFilter.element.value,remove:()=>{topicFilter.reset();refresh();}});
+    if(statusFilter?.element.value)chips.push({label:"Status: "+statusFilter.element.value,remove:()=>{statusFilter.reset();refresh();}});
+    if(onlyFavorites)chips.push({label:"Favorites",remove:()=>{onlyFavorites=false;favoritesOnly.setAttribute("aria-pressed","false");refresh();}});
+    renderActiveFilters?.(chips);
     const visible=projects.filter(p=>`${p.name} ${p.description||""} ${p.language||""} ${(p.topics||[]).join(" ")}`.toLowerCase().includes(query) && (!sharedProject || p.name===sharedProject) && (!statusFilter || statusFilter.matches(p)) && (!topicFilter || topicFilter.matches(p)) && (!languageFilter || languageFilter.matches(p)) && (!onlyFavorites || window.portfolioTools?.isFavorite(p.name)));
     visible.sort((a,b)=>sort.value==="name" ? a.name.localeCompare(b.name) : sort.value==="updated" ? String(b.updatedAt||"").localeCompare(String(a.updatedAt||"")) : Number(b.featured)-Number(a.featured));
     filteredProjects=visible;exportCatalog.disabled=!visible.length;
