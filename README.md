@@ -138,3 +138,6 @@ The catalog also supports filtering by topic. Topic counts show the number of pu
 
 
 Filter catalog projects by their listed status. Status counts cover the public catalog, and **Reset filters** clears the selection.
+
+
+Active catalog filters appear as removable chips. Remove a search, language, topic, status, or favorites filter individually.
