@@ -135,3 +135,6 @@ The catalog can be filtered by programming language. **Reset filters** clears th
 
 
 The catalog also supports filtering by topic. Topic counts show the number of public projects carrying each tag.
+
+
+Filter catalog projects by their listed status. Status counts cover the public catalog, and **Reset filters** clears the selection.
