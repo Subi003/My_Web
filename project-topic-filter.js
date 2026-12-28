@@ -14,6 +14,6 @@
       select.value=selected;
     }
     select.addEventListener("change",()=>{selected=select.value;onChange();});
-    return {element:select,update,matches:p=>!selected||topics(p).includes(selected),reset(){selected="";select.value="";}};
+    return {element:select,update,set(value){selected=typeof value==="string"?value:"";},matches:p=>!selected||topics(p).includes(selected),reset(){selected="";select.value="";}};
   };
 })();
