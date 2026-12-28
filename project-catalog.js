@@ -27,7 +27,7 @@
   }
 
   let sharedProject=new URL(location.href).searchParams.get("project")||"";
-  function clearShared(){if(!sharedProject)return;sharedProject="";const url=new URL(location.href);url.searchParams.delete("project");history.replaceState(history.state,"",url);}
+  function clearShared(){sharedProject="";const url=new URL(location.href);if(!url.searchParams.has("project")&&!url.searchParams.has("filters"))return;url.searchParams.delete("project");url.searchParams.delete("filters");history.replaceState(history.state,"",url);}
   function projectUrl(name){const url=new URL(location.href);url.searchParams.set("project",name);url.hash="projects";return url.href;}
   function card(project) {
     const article = element("article", "project-card");
@@ -82,9 +82,9 @@
   const pages=element("nav","portfolio-pages");pages.setAttribute("aria-label","Project pages");grid.after(pages);
   const exportCatalog=element("button","","Export filtered projects");exportCatalog.type="button";exportCatalog.disabled=true;
   let filteredProjects=[];exportCatalog.addEventListener("click",()=>window.downloadProjectCatalog?.(filteredProjects));
-  const statusFilter=window.createStatusFilter?.(()=>{page=0;render();});
-  const topicFilter=window.createTopicFilter?.(()=>{page=0;render();});
-  const languageFilter=window.createLanguageFilter?.(()=>{page=0;render();});
+  const statusFilter=window.createStatusFilter?.(()=>{clearShared();page=0;render();});
+  const topicFilter=window.createTopicFilter?.(()=>{clearShared();page=0;render();});
+  const languageFilter=window.createLanguageFilter?.(()=>{clearShared();page=0;render();});
   function restoreFilters(){
     const state=window.catalogFilterLinks?.read()||{};
     search.value=sharedProject||(typeof state.search==="string"?state.search:"");
