@@ -8,7 +8,11 @@ class Element {
   replaceChildren(...children) { this.children = children; }
   setAttribute(key, value) { this.attributes[key] = value; }
   addEventListener(type, callback) { this.listeners[type] = callback; }
-  fire(type) { this.listeners[type]?.({ target: this }); }
+  fire(type, event = {}) { this.listeners[type]?.({ target: this, ...event }); }
+  click() { this.fire("click"); }
+  focus() { this.focused = true; }
+  after(element) { this.next = element; }
+  querySelector(tag) { return this.children.find(child => child.tag === tag) || null; }
 }
 
 function fixture(extra = {}) {
@@ -16,6 +20,9 @@ function fixture(extra = {}) {
   const context = {
     window: {},
     document: { createElement: tag => new Element(tag) },
+    Blob,
+    setTimeout: callback => { callback(); },
+    sessionStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
     localStorage: {
       getItem: key => storage.get(key) ?? null,
       setItem: (key, value) => storage.set(key, value),
