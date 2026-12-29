@@ -149,3 +149,6 @@ Use **Share filters** to copy a link that restores catalog search, language, top
 ## Catalog tests
 
 With Node.js installed, run `node --test tests/*.test.cjs` from the repository root. The tests cover language, topic and status filters, shared links, pagination, and display preferences using a lightweight DOM fixture.
+
+
+The catalog test suite also checks text exports, recent search history, comparison selection, and removable filter chips.
