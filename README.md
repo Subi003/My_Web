@@ -152,3 +152,6 @@ With Node.js installed, run `node --test tests/*.test.cjs` from the repository r
 
 
 The catalog test suite also checks text exports, recent search history, comparison selection, and removable filter chips.
+
+
+Project comparisons can also be downloaded as a Markdown table. Formatter tests run with `node --test tests/*.test.cjs`.
