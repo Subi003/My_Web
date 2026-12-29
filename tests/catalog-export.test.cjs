@@ -1,0 +1,20 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { fixture, Element } = require("./catalog-fixture.cjs");
+
+test("catalog export includes listed details and skips empty catalogs", async () => {
+  let blob, link;
+  const { context, load } = fixture({
+    URL: { createObjectURL: value => { blob = value; return "blob:example"; }, revokeObjectURL: () => {} }
+  });
+  context.document.createElement = tag => { link = new Element(tag); return link; };
+  const download = load("project-export.js").downloadProjectCatalog;
+  download([]);
+  assert.equal(blob, undefined);
+  download([{ name: "Report", language: "JavaScript", topics: ["UI"], status: "Live", link: "https://example.com" }]);
+  assert.equal(link.download, "project-catalog.txt");
+  const text = await blob.text();
+  assert.match(text, /Language: JavaScript/);
+  assert.match(text, /Topics: UI/);
+  assert.match(text, /Status: Live/);
+});
