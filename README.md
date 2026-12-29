@@ -158,3 +158,6 @@ Project comparisons can also be downloaded as a Markdown table. Formatter tests 
 
 
 Run `npm test` to execute the automated catalog test suite. Search highlighting tests cover literal punctuation and Unicode text.
+
+
+When catalog filters return no projects, **Clear all filters** restores the catalog. The empty state distinguishes an empty catalog from a filtered result.
