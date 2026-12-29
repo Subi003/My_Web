@@ -144,7 +144,10 @@
       ()=>{selectedNames.clear();clearComparisonUrl();render();search.focus();},
       ()=>window.showProjectComparison?.(chosen));
     grid.querySelectorAll("[data-compare-project]").forEach(input=>{input.checked=selectedNames.has(input.value);});
-    if(!visible.length) grid.append(element("p","project-filter-empty",query?"No projects match your search.":"No visible projects yet."));
+    if(!visible.length){
+      const filtered=Boolean(query||sharedProject||onlyFavorites||languageFilter?.element.value||topicFilter?.element.value||statusFilter?.element.value);
+      window.renderCatalogEmpty?.(grid,filtered,()=>{reset.click();search.focus();});
+    }
     window.dispatchEvent(new Event("portfolio:projects-ready"));
   }
   grid.addEventListener("change",event=>{const input=event.target.closest("[data-compare-project]");if(!input)return;clearComparisonUrl();if(input.checked)selectedNames.add(input.value);else selectedNames.delete(input.value);const name=input.value;render();[...grid.querySelectorAll("[data-compare-project]")].find(el=>el.value===name)?.focus();});
