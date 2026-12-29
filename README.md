@@ -161,3 +161,6 @@ Run `npm test` to execute the automated catalog test suite. Search highlighting 
 
 
 When catalog filters return no projects, **Clear all filters** restores the catalog. The empty state distinguishes an empty catalog from a filtered result.
+
+
+The catalog retains saved results when a live refresh fails and offers a retry action. Loader response validation is covered by the test suite.
