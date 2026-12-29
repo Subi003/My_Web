@@ -155,3 +155,6 @@ The catalog test suite also checks text exports, recent search history, comparis
 
 
 Project comparisons can also be downloaded as a Markdown table. Formatter tests run with `node --test tests/*.test.cjs`.
+
+
+Run `npm test` to execute the automated catalog test suite. Search highlighting tests cover literal punctuation and Unicode text.
