@@ -14,7 +14,7 @@
   status.setAttribute("aria-live", "polite");
   grid.before(status);
   if (!apiBase) {
-    status.textContent = "Project catalog is temporarily unavailable.";
+    grid.replaceChildren();status.textContent = "Project catalog is temporarily unavailable.";
     window.PORTFOLIO_CATALOG_PENDING = false;
     return;
   }
@@ -160,25 +160,25 @@
   favoritesOnly.addEventListener("click",()=>{onlyFavorites=!onlyFavorites;page=0;favoritesOnly.setAttribute("aria-pressed",String(onlyFavorites));render();});
   window.addEventListener("portfolio:favorites-changed",()=>{if(onlyFavorites)render();});
   const cached=(()=>{try{return JSON.parse(sessionStorage.getItem("portfolio-projects")||"null")}catch{return null}})();
-  if(Array.isArray(cached)) { projects=cached; render(); }
-  fetch(`${apiBase}/api/public/projects`, { headers: { Accept: "application/json" }, cache: "no-store" })
-    .then((response) => { if (!response.ok) throw new Error("Project catalog is unavailable."); return response.json(); })
-    .then((result) => {
-      if (!Array.isArray(result.projects)) throw new Error("Project catalog has an invalid format.");
-      projects = result.projects;
-      try { sessionStorage.setItem("portfolio-projects", JSON.stringify(projects)); } catch { /* Storage is optional. */ }
+  if(Array.isArray(cached)){projects=cached;render();}
+  let loading=false;
+  async function refreshCatalog(){
+    if(loading)return;
+    loading=true;
+    status.textContent=projects.length?"Refreshing projects…":"Loading projects…";
+    try{
+      projects=await window.loadProjectCatalog(fetch,`${apiBase}/api/public/projects`);
+      try{sessionStorage.setItem("portfolio-projects",JSON.stringify(projects));}catch{}
       render();
-    })
-    .catch(() => {
-      if (!projects.length) {
-        status.textContent = "Could not load projects.";
-        const retry=element("button","catalog-retry","Retry");
-        retry.type="button"; retry.addEventListener("click",async()=>{retry.disabled=true;status.textContent="Retrying project catalog…";try{const response=await fetch(`${apiBase}/api/public/projects`,{headers:{Accept:"application/json"},cache:"no-store"});if(!response.ok)throw new Error("Project catalog is unavailable.");const result=await response.json();if(!Array.isArray(result.projects))throw new Error("Project catalog has an invalid format.");projects=result.projects;try{sessionStorage.setItem("portfolio-projects",JSON.stringify(projects))}catch{}render();}catch{status.textContent="Could not load projects. Check your connection and try again.";status.append(" ",retry);retry.disabled=false;}});
-        status.append(" ",retry);
-      }
-    })
-    .finally(() => {
-      window.PORTFOLIO_CATALOG_PENDING = false;
+    }catch{
+      if(!projects.length)grid.replaceChildren();
+      status.textContent=projects.length?"Showing saved projects. Live refresh failed.":"Could not load projects.";
+      const retry=element("button","catalog-retry","Retry");retry.type="button";
+      retry.addEventListener("click",refreshCatalog);status.append(" ",retry);
+    }finally{
+      loading=false;window.PORTFOLIO_CATALOG_PENDING=false;
       window.dispatchEvent(new Event("portfolio:projects-ready"));
-    });
+    }
+  }
+  refreshCatalog();
 })();
