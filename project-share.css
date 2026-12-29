@@ -24,3 +24,5 @@
 .catalog-filter-link:not([hidden]){flex:1 1 100%;min-width:0;padding:.6rem;font:inherit;border:1px solid var(--line,#52677d);border-radius:.5rem}
 
 .catalog-empty-state{grid-column:1/-1;text-align:center;padding:1.5rem;border:1px dashed var(--line,#52677d);border-radius:1rem}.catalog-empty-state button{font:inherit;padding:.5rem .9rem;border:1px solid var(--line,#52677d);border-radius:.6rem;cursor:pointer}
+
+.catalog-retry{font:inherit;padding:.4rem .75rem;border:1px solid var(--line,#52677d);border-radius:.5rem;cursor:pointer}.catalog-retry:focus-visible{outline:3px solid #72e2ff;outline-offset:3px}
