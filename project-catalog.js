@@ -102,9 +102,11 @@
   if(languageFilter)controls.append(languageFilter.element);
   if(topicFilter)controls.append(topicFilter.element);
   if(statusFilter)controls.append(statusFilter.element);
-  controls.append(search,sort,favoritesOnly,size,resetDisplay,reset,random,exportFavorites,exportCatalog,shareFilters,filterLink); grid.before(controls);
+  const refreshButton=element("button","","Refresh catalog");refreshButton.type="button";refreshButton.addEventListener("click",refreshCatalog);
+  controls.append(search,sort,favoritesOnly,size,resetDisplay,reset,random,exportFavorites,exportCatalog,shareFilters,filterLink,refreshButton); grid.before(controls);
   window.attachCatalogSearchHistory?.(search,controls);
   const renderActiveFilters=window.createActiveFilters?.(controls);
+  let lastUpdated=0;
   const selectedNames = new Set(new URL(location.href).searchParams.getAll("compare"));
   function clearComparisonUrl(){const url=new URL(location.href);if(!url.searchParams.has("compare"))return;url.searchParams.delete("compare");history.replaceState(history.state,"",url);}
   function render() {
@@ -129,6 +131,7 @@
       (pages.querySelector("select")||search).focus();
     });
     status.textContent=`${visible.length} of ${projects.length} projects`;
+    const updatedLabel=window.projectCatalogCache?.label(lastUpdated);if(updatedLabel)status.append(" · "+updatedLabel);
     const recent=(()=>{try{return JSON.parse(sessionStorage.getItem("portfolio-recent-projects")||"[]")}catch{return[]}})();
     let recentBox=document.getElementById("recentProjects");if(!recentBox){recentBox=element("section","recent-projects");recentBox.id="recentProjects";grid.after(recentBox);}
     recentBox.replaceChildren();if(recent.length){recentBox.append(element("h2","","Recently viewed"),...recent.map(item=>{const a=element("a","",item.name);a.href=item.link||"#projects";recentBox.append;return a;}));}
@@ -159,16 +162,16 @@
   window.addEventListener("popstate",()=>{sharedProject=new URL(location.href).searchParams.get("project")||"";restoreFilters();page=0;render();}); sort.addEventListener("change",()=>{saveDisplay();page=0;render();});
   favoritesOnly.addEventListener("click",()=>{onlyFavorites=!onlyFavorites;page=0;favoritesOnly.setAttribute("aria-pressed",String(onlyFavorites));render();});
   window.addEventListener("portfolio:favorites-changed",()=>{if(onlyFavorites)render();});
-  const cached=(()=>{try{return JSON.parse(sessionStorage.getItem("portfolio-projects")||"null")}catch{return null}})();
-  if(Array.isArray(cached)){projects=cached;render();}
+  const cached=(()=>{try{return window.projectCatalogCache.read(sessionStorage)}catch{return {projects:null,updatedAt:0}}})();
+  if(Array.isArray(cached.projects)){projects=cached.projects;lastUpdated=cached.updatedAt;render();}
   let loading=false;
   async function refreshCatalog(){
     if(loading)return;
-    loading=true;
+    loading=true;refreshButton.disabled=true;
     status.textContent=projects.length?"Refreshing projects…":"Loading projects…";
     try{
       projects=await window.loadProjectCatalog(fetch,`${apiBase}/api/public/projects`);
-      try{sessionStorage.setItem("portfolio-projects",JSON.stringify(projects));}catch{}
+      lastUpdated=Date.now();try{window.projectCatalogCache.write(sessionStorage,projects,lastUpdated);}catch{}
       render();
     }catch{
       if(!projects.length)grid.replaceChildren();
@@ -176,7 +179,7 @@
       const retry=element("button","catalog-retry","Retry");retry.type="button";
       retry.addEventListener("click",refreshCatalog);status.append(" ",retry);
     }finally{
-      loading=false;window.PORTFOLIO_CATALOG_PENDING=false;
+      loading=false;refreshButton.disabled=false;window.PORTFOLIO_CATALOG_PENDING=false;
       window.dispatchEvent(new Event("portfolio:projects-ready"));
     }
   }
