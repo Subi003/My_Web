@@ -26,3 +26,16 @@ test("clipboard failure returns a usable link", async () => {
   assert.equal(result.copied, false);
   assert.equal(new URL(result.url).searchParams.has("filters"), true);
 });
+
+test("malformed shared filters fall back to an empty state", () => {
+  const url = new URL("https://example.com/index.html");
+  url.searchParams.set("filters", "{broken");
+  const links = fixture({ location: { href: url.href } }).load("project-filter-links.js").catalogFilterLinks;
+  assert.equal(Object.keys(links.read()).length, 0);
+});
+
+test("shared links preserve special characters in search values", async () => {
+  const links = fixture().load("project-filter-links.js").catalogFilterLinks;
+  const result = await links.share({ search: "C++ & UI / UX" });
+  assert.equal(JSON.parse(new URL(result.url).searchParams.get("filters")).search, "C++ & UI / UX");
+});
