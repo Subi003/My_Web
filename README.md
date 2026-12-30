@@ -170,3 +170,6 @@ Use **Refresh catalog** to request the latest projects. The catalog shows the la
 
 
 GitHub Actions runs `npm test` on pushes and pull requests. Integration tests check catalog script ordering and glossary anchor links.
+
+
+Catalog edge-case tests cover malformed links and cache entries, search-history limits, pagination boundaries, and Markdown escaping.
