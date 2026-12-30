@@ -176,3 +176,6 @@ Catalog edge-case tests cover malformed links and cache entries, search-history 
 
 
 Filtered catalog exports support plain text and JSON. JSON includes the listed project name, description, language, topics, status, and link.
+
+
+Filtered catalog downloads also support Markdown tables.
