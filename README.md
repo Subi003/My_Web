@@ -173,3 +173,6 @@ GitHub Actions runs `npm test` on pushes and pull requests. Integration tests ch
 
 
 Catalog edge-case tests cover malformed links and cache entries, search-history limits, pagination boundaries, and Markdown escaping.
+
+
+Filtered catalog exports support plain text and JSON. JSON includes the listed project name, description, language, topics, status, and link.
