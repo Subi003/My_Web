@@ -167,3 +167,6 @@ The catalog retains saved results when a live refresh fails and offers a retry a
 
 
 Use **Refresh catalog** to request the latest projects. The catalog shows the last successful update time for the current session.
+
+
+GitHub Actions runs `npm test` on pushes and pull requests. Integration tests check catalog script ordering and glossary anchor links.
