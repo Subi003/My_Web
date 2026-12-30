@@ -18,3 +18,10 @@ test("comparison Markdown keeps pipes and line breaks inside cells", () => {
   assert.ok(text.includes("A\\|B"));
   assert.ok(text.includes("First Second"));
 });
+
+test("comparison Markdown escapes backslashes in cells", () => {
+  const format = fixture().load("project-comparison-format.js").projectComparisonFormat;
+  const text = format.markdown([{ name: "A\\B", description: "Line one\r\nLine two" }]);
+  assert.ok(text.includes("A\\\\B"));
+  assert.ok(text.includes("Line one Line two"));
+});
