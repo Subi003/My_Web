@@ -164,3 +164,6 @@ When catalog filters return no projects, **Clear all filters** restores the cata
 
 
 The catalog retains saved results when a live refresh fails and offers a retry action. Loader response validation is covered by the test suite.
+
+
+Use **Refresh catalog** to request the latest projects. The catalog shows the last successful update time for the current session.
