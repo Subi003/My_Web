@@ -17,3 +17,14 @@ test("search history saves on Enter, deduplicates and clears", () => {
   assert.equal(list.children.length, 0);
   assert.equal(clear.hidden, true);
 });
+
+test("search history keeps only the five most recent nonempty entries", () => {
+  const { context, load } = fixture();
+  const input = new Element("input"), container = new Element("div");
+  load("project-search-history.js").attachCatalogSearchHistory(input, container);
+  for (const value of ["one", "two", "three", "four", "five", "six", " "]) {
+    input.value = value;
+    input.fire("keydown", { key: "Enter" });
+  }
+  assert.deepEqual(JSON.parse(context.sessionStorage.getItem("portfolio-recent-searches")), ["six", "five", "four", "three", "two"]);
+});
