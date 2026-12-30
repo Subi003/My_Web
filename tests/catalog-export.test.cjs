@@ -31,3 +31,15 @@ test("JSON catalog export includes only the listed fields", async () => {
     { name: "Report", description: "", language: "", topics: ["UI"], status: "", link: "" }
   ]);
 });
+
+test("Markdown catalog export uses the comparison table formatter", async () => {
+  let blob, link;
+  const { context, load } = fixture({
+    URL: { createObjectURL: value => { blob = value; return "blob:example"; }, revokeObjectURL: () => {} }
+  });
+  context.document.createElement = tag => { link = new Element(tag); return link; };
+  load("project-comparison-format.js");
+  load("project-export.js").downloadProjectCatalog([{ name: "Report", language: "JavaScript" }], "md");
+  assert.equal(link.download, "project-catalog.md");
+  assert.match(await blob.text(), /\| Report \|/);
+});
