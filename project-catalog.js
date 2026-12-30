@@ -81,7 +81,9 @@
   resetDisplay.addEventListener("click",()=>{const defaults=window.catalogDisplayPreferences?.reset()||{sort:"featured",size:6};sort.value=defaults.sort;size.value=String(defaults.size);pageSize=defaults.size;page=0;render();});
   const pages=element("nav","portfolio-pages");pages.setAttribute("aria-label","Project pages");grid.after(pages);
   const exportCatalog=element("button","","Export filtered projects");exportCatalog.type="button";exportCatalog.disabled=true;
-  let filteredProjects=[];exportCatalog.addEventListener("click",()=>window.downloadProjectCatalog?.(filteredProjects));
+  const exportFormat=element("select","catalog-export-format");exportFormat.setAttribute("aria-label","Catalog export format");
+  [["txt","Text"],["json","JSON"]].forEach(([value,label])=>{const option=element("option","",label);option.value=value;exportFormat.append(option);});
+  let filteredProjects=[];exportCatalog.addEventListener("click",()=>window.downloadProjectCatalog?.(filteredProjects,exportFormat.value));
   const statusFilter=window.createStatusFilter?.(()=>{clearShared();page=0;render();});
   const topicFilter=window.createTopicFilter?.(()=>{clearShared();page=0;render();});
   const languageFilter=window.createLanguageFilter?.(()=>{clearShared();page=0;render();});
@@ -103,7 +105,7 @@
   if(topicFilter)controls.append(topicFilter.element);
   if(statusFilter)controls.append(statusFilter.element);
   const refreshButton=element("button","","Refresh catalog");refreshButton.type="button";refreshButton.addEventListener("click",refreshCatalog);
-  controls.append(search,sort,favoritesOnly,size,resetDisplay,reset,random,exportFavorites,exportCatalog,shareFilters,filterLink,refreshButton); grid.before(controls);
+  controls.append(search,sort,favoritesOnly,size,resetDisplay,reset,random,exportFavorites,exportFormat,exportCatalog,shareFilters,filterLink,refreshButton); grid.before(controls);
   window.attachCatalogSearchHistory?.(search,controls);
   const renderActiveFilters=window.createActiveFilters?.(controls);
   let lastUpdated=0;
