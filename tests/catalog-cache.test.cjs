@@ -20,3 +20,19 @@ test("catalog cache handles missing or unavailable storage", () => {
   assert.equal(cache.write(unavailable, [], 123), 123);
   assert.equal(cache.label(0), "");
 });
+
+test("legacy cache entries work without a timestamp", () => {
+  const { context, load } = fixture();
+  context.sessionStorage.setItem("portfolio-projects", '[{"name":"Legacy"}]');
+  const cache = load("project-cache.js").projectCatalogCache;
+  const saved = cache.read(context.sessionStorage);
+  assert.equal(saved.projects[0].name, "Legacy");
+  assert.equal(saved.updatedAt, 0);
+  assert.equal(cache.label(saved.updatedAt), "");
+});
+
+test("malformed cache entries are ignored", () => {
+  const { context, load } = fixture();
+  context.sessionStorage.setItem("portfolio-projects", "{broken");
+  assert.equal(load("project-cache.js").projectCatalogCache.read(context.sessionStorage).projects, null);
+});
