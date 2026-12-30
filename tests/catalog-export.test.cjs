@@ -18,3 +18,16 @@ test("catalog export includes listed details and skips empty catalogs", async ()
   assert.match(text, /Topics: UI/);
   assert.match(text, /Status: Live/);
 });
+
+test("JSON catalog export includes only the listed fields", async () => {
+  let blob, link;
+  const { context, load } = fixture({
+    URL: { createObjectURL: value => { blob = value; return "blob:example"; }, revokeObjectURL: () => {} }
+  });
+  context.document.createElement = tag => { link = new Element(tag); return link; };
+  load("project-export.js").downloadProjectCatalog([{ name: "Report", extra: "omitted", topics: ["UI"] }], "json");
+  assert.equal(link.download, "project-catalog.json");
+  assert.deepEqual(JSON.parse(await blob.text()), [
+    { name: "Report", description: "", language: "", topics: ["UI"], status: "", link: "" }
+  ]);
+});
