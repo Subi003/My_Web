@@ -15,3 +15,13 @@ test("display preferences validate values and reset", () => {
   prefs.reset();
   assert.equal(prefs.load().size, 6);
 });
+
+test("export format preference is saved, validated and reset", () => {
+  const prefs = fixture().load("project-preferences.js").catalogDisplayPreferences;
+  assert.equal(prefs.load().format, "txt");
+  prefs.save({ sort: "name", size: 12, format: "csv" });
+  assert.equal(prefs.load().format, "csv");
+  prefs.save({ format: "unknown" });
+  assert.equal(prefs.load().format, "txt");
+  assert.equal(prefs.reset().format, "txt");
+});
