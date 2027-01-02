@@ -16,3 +16,16 @@ test("date sorting places missing dates last in both directions", () => {
   assert.deepEqual(Array.from(sort(projects, "updated"), p => p.name), ["New", "Old", "Unknown"]);
   assert.deepEqual(Array.from(sort(projects, "oldest"), p => p.name), ["Old", "New", "Unknown"]);
 });
+
+test("language and status sorting group listed values before missing values", () => {
+  const sort = fixture().load("project-sort.js").sortCatalogProjects;
+  const projects = [
+    { name: "Unknown" },
+    { name: "Zeta", language: "Python", status: "Live" },
+    { name: "Alpha", language: "Python", status: "Live" },
+    { name: "Beta", language: "JavaScript", status: "Archived" }
+  ];
+  for (const order of ["language", "status"]) {
+    assert.deepEqual(Array.from(sort(projects, order), p => p.name), ["Beta", "Alpha", "Zeta", "Unknown"]);
+  }
+});
