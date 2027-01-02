@@ -43,3 +43,18 @@ test("Markdown catalog export uses the comparison table formatter", async () => 
   assert.equal(link.download, "project-catalog.md");
   assert.match(await blob.text(), /\| Report \|/);
 });
+
+test("CSV catalog export quotes commas, quotes and line breaks", async () => {
+  let blob, link;
+  const { context, load } = fixture({
+    URL: { createObjectURL: value => { blob = value; return "blob:example"; }, revokeObjectURL: () => {} }
+  });
+  context.document.createElement = tag => { link = new Element(tag); return link; };
+  load("project-export.js").downloadProjectCatalog([
+    { name: "A, B", description: 'First "quoted"\nSecond', topics: ["UI", "Data"] }
+  ], "csv");
+  assert.equal(link.download, "project-catalog.csv");
+  const text = await blob.text();
+  assert.ok(text.includes('"A, B","First ""quoted""\nSecond"'));
+  assert.ok(text.includes('"UI, Data"'));
+});
