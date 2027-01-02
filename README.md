@@ -188,3 +188,6 @@ The comparison dialog also downloads selected projects as CSV.
 
 
 The catalog remembers your export format with the display preferences. **Reset display** restores text export.
+
+
+Catalog sorting now supports names in either direction and oldest or newest updates. Projects without update dates appear last in date sorts.
