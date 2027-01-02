@@ -67,7 +67,7 @@
   search.value=sharedProject;
   search.type = "search"; search.placeholder = "Search projects"; search.setAttribute("aria-label", "Search projects");
   const sort = element("select", "catalog-sort"); sort.setAttribute("aria-label", "Sort projects");
-  [["featured","Featured first"],["name","Name A to Z"],["name-desc","Name Z to A"],["updated","Recently updated"],["oldest","Oldest updated"]].forEach(([value,label]) => { const option=element("option","",label); option.value=value; sort.append(option); });
+  [["featured","Featured first"],["name","Name A to Z"],["name-desc","Name Z to A"],["updated","Recently updated"],["oldest","Oldest updated"],["language","Language A to Z"],["status","Status A to Z"]].forEach(([value,label]) => { const option=element("option","",label); option.value=value; sort.append(option); });
   const favoritesOnly=element("button","catalog-favorites","Favorites only"); favoritesOnly.type="button";favoritesOnly.setAttribute("aria-pressed","false");
   let page=0;let pageSize=6;let onlyFavorites=false;
   const size=element("select","catalog-page-size");size.setAttribute("aria-label","Projects per page");
