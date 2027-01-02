@@ -67,7 +67,7 @@
   search.value=sharedProject;
   search.type = "search"; search.placeholder = "Search projects"; search.setAttribute("aria-label", "Search projects");
   const sort = element("select", "catalog-sort"); sort.setAttribute("aria-label", "Sort projects");
-  [["featured","Featured first"],["name","Name A to Z"],["updated","Recently updated"]].forEach(([value,label]) => { const option=element("option","",label); option.value=value; sort.append(option); });
+  [["featured","Featured first"],["name","Name A to Z"],["name-desc","Name Z to A"],["updated","Recently updated"],["oldest","Oldest updated"]].forEach(([value,label]) => { const option=element("option","",label); option.value=value; sort.append(option); });
   const favoritesOnly=element("button","catalog-favorites","Favorites only"); favoritesOnly.type="button";favoritesOnly.setAttribute("aria-pressed","false");
   let page=0;let pageSize=6;let onlyFavorites=false;
   const size=element("select","catalog-page-size");size.setAttribute("aria-label","Projects per page");
@@ -123,8 +123,8 @@
     if(statusFilter?.element.value)chips.push({label:"Status: "+statusFilter.element.value,remove:()=>{statusFilter.reset();refresh();}});
     if(onlyFavorites)chips.push({label:"Favorites",remove:()=>{onlyFavorites=false;favoritesOnly.setAttribute("aria-pressed","false");refresh();}});
     renderActiveFilters?.(chips);
-    const visible=projects.filter(p=>`${p.name} ${p.description||""} ${p.language||""} ${(p.topics||[]).join(" ")}`.toLowerCase().includes(query) && (!sharedProject || p.name===sharedProject) && (!statusFilter || statusFilter.matches(p)) && (!topicFilter || topicFilter.matches(p)) && (!languageFilter || languageFilter.matches(p)) && (!onlyFavorites || window.portfolioTools?.isFavorite(p.name)));
-    visible.sort((a,b)=>sort.value==="name" ? a.name.localeCompare(b.name) : sort.value==="updated" ? String(b.updatedAt||"").localeCompare(String(a.updatedAt||"")) : Number(b.featured)-Number(a.featured));
+    let visible=projects.filter(p=>`${p.name} ${p.description||""} ${p.language||""} ${(p.topics||[]).join(" ")}`.toLowerCase().includes(query) && (!sharedProject || p.name===sharedProject) && (!statusFilter || statusFilter.matches(p)) && (!topicFilter || topicFilter.matches(p)) && (!languageFilter || languageFilter.matches(p)) && (!onlyFavorites || window.portfolioTools?.isFavorite(p.name)));
+    visible=window.sortCatalogProjects?window.sortCatalogProjects(visible,sort.value):visible;
     filteredProjects=visible;exportCatalog.disabled=!visible.length;
     const pageCount=Math.max(1,Math.ceil(visible.length/pageSize));page=Math.min(page,pageCount-1);
     grid.replaceChildren(...visible.slice(page*pageSize,(page+1)*pageSize).map(card));
