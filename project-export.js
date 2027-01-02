@@ -5,6 +5,7 @@
     ["Name","Description","Language","Topics","Status","Link"],
     ...projects.map(p=>[p.name,p.description,p.language,(p.topics||[]).join(", "),p.status,p.link])
   ].map(row=>row.map(csvCell).join(",")).join("\r\n");
+  window.projectCatalogCsv=csv;
   window.downloadProjectCatalog=(projects,format="txt")=>{
     if(!projects.length)return;
     const text=format==="csv"?csv(projects):format==="md"?window.projectComparisonFormat.markdown(projects):format==="json"?JSON.stringify(projects.map(p=>({name:p.name,description:p.description||"",language:p.language||"",topics:p.topics||[],status:p.status||"",link:p.link||""})),null,2):projects.map(p=>[
