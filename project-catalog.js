@@ -113,8 +113,13 @@
   window.attachCatalogSearchHistory?.(search,controls);
   const renderActiveFilters=window.createActiveFilters?.(controls);
   let lastUpdated=0;
-  const selectedNames = new Set(new URL(location.href).searchParams.getAll("compare"));
-  function clearComparisonUrl(){const url=new URL(location.href);if(!url.searchParams.has("compare"))return;url.searchParams.delete("compare");history.replaceState(history.state,"",url);}
+  function readComparison(){
+    const url=new URL(location.href);
+    if(url.searchParams.has("compare"))return url.searchParams.getAll("compare");
+    try{return window.comparisonSession?.read(sessionStorage)||[];}catch{return [];}
+  }
+  const selectedNames=new Set(readComparison());
+  function clearComparisonUrl(){try{window.comparisonSession?.write(sessionStorage,selectedNames);}catch{}const url=new URL(location.href);if(!url.searchParams.has("compare"))return;url.searchParams.delete("compare");history.replaceState(history.state,"",url);}
   function render() {
     languageFilter?.update(projects);topicFilter?.update(projects);statusFilter?.update(projects);
     const query=search.value.trim().toLowerCase();
@@ -161,13 +166,13 @@
     }
     window.dispatchEvent(new Event("portfolio:projects-ready"));
   }
-  grid.addEventListener("change",event=>{const input=event.target.closest("[data-compare-project]");if(!input)return;clearComparisonUrl();if(input.checked)selectedNames.add(input.value);else selectedNames.delete(input.value);const name=input.value;render();[...grid.querySelectorAll("[data-compare-project]")].find(el=>el.value===name)?.focus();});
+  grid.addEventListener("change",event=>{const input=event.target.closest("[data-compare-project]");if(!input)return;if(input.checked)selectedNames.add(input.value);else selectedNames.delete(input.value);clearComparisonUrl();const name=input.value;render();[...grid.querySelectorAll("[data-compare-project]")].find(el=>el.value===name)?.focus();});
   size.addEventListener("change",()=>{pageSize=Number(size.value);saveDisplay();page=0;render();});
   reset.addEventListener("click",()=>{statusFilter?.reset();topicFilter?.reset();languageFilter?.reset();clearShared();search.value="";onlyFavorites=false;favoritesOnly.setAttribute("aria-pressed","false");page=0;render();});
   random.addEventListener("click",()=>{if(!projects.length){status.textContent="No projects available.";return;}const p=projects[Math.floor(Math.random()*projects.length)];const dialog=document.createElement("dialog");const close=element("button","","Close");close.type="button";close.addEventListener("click",()=>dialog.close());dialog.append(element("h2","",p.name),element("p","",p.description||""));if(p.link){const a=element("a","","Explore project");a.href=p.link;dialog.append(a);}dialog.append(close);document.body.append(dialog);dialog.addEventListener("close",()=>dialog.remove(),{once:true});dialog.showModal();});
   exportFavorites.addEventListener("click",()=>{const favorites=projects.filter(p=>window.portfolioTools?.isFavorite(p.name));if(!favorites.length){status.textContent="Save a favorite before exporting.";return;}const content=favorites.map(p=>p.name+"\n"+(p.description||"")+"\n"+(p.link||"")).join("\n\n");const url=URL.createObjectURL(new Blob([content],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="favorite-projects.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
   search.addEventListener("input",()=>{clearShared();page=0;render();});
-  window.addEventListener("popstate",()=>{sharedProject=new URL(location.href).searchParams.get("project")||"";restoreFilters();page=0;render();}); sort.addEventListener("change",()=>{saveDisplay();page=0;render();});
+  window.addEventListener("popstate",()=>{sharedProject=new URL(location.href).searchParams.get("project")||"";restoreFilters();selectedNames.clear();readComparison().forEach(name=>selectedNames.add(name));page=0;render();}); sort.addEventListener("change",()=>{saveDisplay();page=0;render();});
   favoritesOnly.addEventListener("click",()=>{onlyFavorites=!onlyFavorites;page=0;favoritesOnly.setAttribute("aria-pressed",String(onlyFavorites));render();});
   window.addEventListener("portfolio:favorites-changed",()=>{if(onlyFavorites)render();});
   const cached=(()=>{try{return window.projectCatalogCache.read(sessionStorage)}catch{return {projects:null,updatedAt:0}}})();
