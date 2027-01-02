@@ -179,3 +179,6 @@ Filtered catalog exports support plain text and JSON. JSON includes the listed p
 
 
 Filtered catalog downloads also support Markdown tables.
+
+
+Filtered catalog exports also support CSV with quoted fields and standard column headings.
