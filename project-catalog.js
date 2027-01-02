@@ -75,14 +75,15 @@
   const reset=element("button","","Reset filters");reset.type="button";
   const random=element("button","","Surprise me");random.type="button";
   const exportFavorites=element("button","","Export favorites");exportFavorites.type="button";
-  const prefs=window.catalogDisplayPreferences?.load()||{sort:"featured",size:6};sort.value=prefs.sort;size.value=String(prefs.size);pageSize=prefs.size;
+  const prefs=window.catalogDisplayPreferences?.load()||{sort:"featured",size:6,format:"txt"};sort.value=prefs.sort;size.value=String(prefs.size);pageSize=prefs.size;
   const resetDisplay=element("button","catalog-reset-display","Reset display");resetDisplay.type="button";
-  const saveDisplay=()=>window.catalogDisplayPreferences?.save({sort:sort.value,size:pageSize});
-  resetDisplay.addEventListener("click",()=>{const defaults=window.catalogDisplayPreferences?.reset()||{sort:"featured",size:6};sort.value=defaults.sort;size.value=String(defaults.size);pageSize=defaults.size;page=0;render();});
+  const saveDisplay=()=>window.catalogDisplayPreferences?.save({sort:sort.value,size:pageSize,format:exportFormat.value});
+  resetDisplay.addEventListener("click",()=>{const defaults=window.catalogDisplayPreferences?.reset()||{sort:"featured",size:6};sort.value=defaults.sort;size.value=String(defaults.size);pageSize=defaults.size;exportFormat.value=defaults.format||"txt";page=0;render();});
   const pages=element("nav","portfolio-pages");pages.setAttribute("aria-label","Project pages");grid.after(pages);
   const exportCatalog=element("button","","Export filtered projects");exportCatalog.type="button";exportCatalog.disabled=true;
   const exportFormat=element("select","catalog-export-format");exportFormat.setAttribute("aria-label","Catalog export format");
   [["txt","Text"],["json","JSON"],["md","Markdown"],["csv","CSV"]].forEach(([value,label])=>{const option=element("option","",label);option.value=value;exportFormat.append(option);});
+  exportFormat.value=prefs.format||"txt";exportFormat.addEventListener("change",saveDisplay);
   let filteredProjects=[];exportCatalog.addEventListener("click",()=>window.downloadProjectCatalog?.(filteredProjects,exportFormat.value));
   const statusFilter=window.createStatusFilter?.(()=>{clearShared();page=0;render();});
   const topicFilter=window.createTopicFilter?.(()=>{clearShared();page=0;render();});
