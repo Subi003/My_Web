@@ -20,3 +20,15 @@ test("comparison tray supports removal and requires two projects", () => {
   render(bar, [], () => {}, () => {}, () => {});
   assert.equal(bar.children.length, 0);
 });
+
+test("page selection toggles only projects on the current page", () => {
+  const toggle = fixture().load("project-selection.js").togglePageSelection;
+  const selected = new Set(["Other", "One"]);
+  const page = [{ name: "One" }, { name: "Two" }];
+  toggle(selected, page);
+  assert.deepEqual([...selected].sort(), ["One", "Other", "Two"]);
+  toggle(selected, page);
+  assert.deepEqual([...selected], ["Other"]);
+  toggle(selected, []);
+  assert.deepEqual([...selected], ["Other"]);
+});
