@@ -1,5 +1,10 @@
 (() => {
   "use strict";
+  window.togglePageSelection=(selected,projects)=>{
+    const names=projects.map(p=>p.name);
+    const remove=names.length>0&&names.every(name=>selected.has(name));
+    names.forEach(name=>remove?selected.delete(name):selected.add(name));
+  };
   window.renderComparisonSelection=(bar,projects,onRemove,onClear,onCompare)=>{
     bar.replaceChildren();if(!projects.length)return;
     const heading=document.createElement("strong");heading.textContent=projects.length+" selected";
