@@ -30,3 +30,5 @@
 .catalog-tools button:disabled{opacity:.6;cursor:wait}
 
 .catalog-export-format{font:inherit;padding:.45rem .75rem;border:1px solid var(--line,#52677d);border-radius:.5rem;background:var(--panel,#0d1b2a);color:var(--text,#edf4ff)}
+
+.select-comparison-page{font:inherit;padding:.45rem .75rem;border:1px solid var(--line,#52677d);border-radius:.5rem;cursor:pointer}.select-comparison-page:disabled{opacity:.6;cursor:default}
