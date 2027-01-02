@@ -182,3 +182,6 @@ Filtered catalog downloads also support Markdown tables.
 
 
 Filtered catalog exports also support CSV with quoted fields and standard column headings.
+
+
+The comparison dialog also downloads selected projects as CSV.
