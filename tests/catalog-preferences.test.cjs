@@ -25,3 +25,11 @@ test("export format preference is saved, validated and reset", () => {
   assert.equal(prefs.load().format, "txt");
   assert.equal(prefs.reset().format, "txt");
 });
+
+test("grouped sort choices persist", () => {
+  const prefs = fixture().load("project-preferences.js").catalogDisplayPreferences;
+  for (const sort of ["language", "status"]) {
+    prefs.save({ sort, size: 6, format: "txt" });
+    assert.equal(prefs.load().sort, sort);
+  }
+});
