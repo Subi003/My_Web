@@ -32,3 +32,22 @@ test("page selection toggles only projects on the current page", () => {
   toggle(selected, []);
   assert.deepEqual([...selected], ["Other"]);
 });
+
+test("comparison selections round-trip in session storage", () => {
+  const { context, load } = fixture();
+  const session = load("project-selection.js").comparisonSession;
+  session.write(context.sessionStorage, new Set(["One", "Two"]));
+  assert.deepEqual(Array.from(session.read(context.sessionStorage)), ["One", "Two"]);
+  session.write(context.sessionStorage, new Set());
+  assert.equal(session.read(context.sessionStorage).length, 0);
+});
+
+test("comparison session ignores malformed or unavailable storage", () => {
+  const { context, load } = fixture();
+  const session = load("project-selection.js").comparisonSession;
+  context.sessionStorage.setItem("portfolio-comparison", "{broken");
+  assert.equal(session.read(context.sessionStorage).length, 0);
+  const unavailable = { getItem() { throw new Error(); }, setItem() { throw new Error(); } };
+  assert.equal(session.read(unavailable).length, 0);
+  session.write(unavailable, new Set(["One"]));
+});
