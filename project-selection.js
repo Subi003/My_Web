@@ -1,5 +1,9 @@
 (() => {
   "use strict";
+  window.comparisonSession={
+    read(storage){try{const names=JSON.parse(storage.getItem("portfolio-comparison")||"[]");return Array.isArray(names)?names.filter(name=>typeof name==="string"):[];}catch{return [];}},
+    write(storage,names){try{storage.setItem("portfolio-comparison",JSON.stringify([...names]));}catch{}}
+  };
   window.togglePageSelection=(selected,projects)=>{
     const names=projects.map(p=>p.name);
     const remove=names.length>0&&names.every(name=>selected.has(name));
