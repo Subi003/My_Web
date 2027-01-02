@@ -14,6 +14,8 @@
     download.addEventListener("click",()=>{const text=projects.map(p=>[p.name,...fields.map(([label,value])=>label+": "+(value(p)||"Not listed"))].join("\n")).join("\n\n");const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));const link=make("a");link.href=url;link.download="project-comparison.txt";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
     const markdown=make("button","Download Markdown");markdown.type="button";
     markdown.addEventListener("click",()=>{const text=window.projectComparisonFormat.markdown(projects);const url=URL.createObjectURL(new Blob([text],{type:"text/markdown;charset=utf-8"}));const link=make("a");link.href=url;link.download="project-comparison.md";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+    const csv=make("button","Download CSV");csv.type="button";
+    csv.addEventListener("click",()=>{const text=window.projectCatalogCsv(projects);const url=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"}));const link=make("a");link.href=url;link.download="project-comparison.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
     const share=make("button","Share comparison");share.type="button";
     const fallback=make("input");fallback.hidden=true;fallback.readOnly=true;fallback.setAttribute("aria-label","Comparison link");
     share.addEventListener("click",async()=>{const url=new URL(location.href);url.searchParams.delete("project");url.searchParams.delete("compare");projects.forEach(p=>url.searchParams.append("compare",p.name));url.hash="projects";try{await navigator.clipboard.writeText(url.href);share.textContent="Link copied";}catch{fallback.value=url.href;fallback.hidden=false;fallback.focus();fallback.select();}});
@@ -23,7 +25,7 @@
       fields.forEach(([,value],i)=>{const values=projects.map(p=>value(p)||"Not listed");const hide=differences.checked&&new Set(values).size===1;columns[i+1].hidden=hide;[...body.rows].forEach(tr=>tr.cells[i+1].hidden=hide);});
     });
     const print=make("button","Print comparison");print.type="button";print.addEventListener("click",()=>window.print());
-    const actions=make("div");actions.className="comparison-actions";actions.append(download,markdown,share,print,close,fallback);
+    const actions=make("div");actions.className="comparison-actions";actions.append(download,markdown,csv,share,print,close,fallback);
     dialog.append(make("h2","Project comparison"),differenceLabel,scroll,actions);document.body.append(dialog);
     dialog.addEventListener("close",()=>dialog.remove(),{once:true});dialog.showModal();
   };
