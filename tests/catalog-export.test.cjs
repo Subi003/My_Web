@@ -58,3 +58,10 @@ test("CSV catalog export quotes commas, quotes and line breaks", async () => {
   assert.ok(text.includes('"A, B","First ""quoted""\nSecond"'));
   assert.ok(text.includes('"UI, Data"'));
 });
+
+test("shared CSV formatter supports comparison rows", () => {
+  const csv = fixture().load("project-export.js").projectCatalogCsv;
+  const text = csv([{ name: "A, B", description: 'A "quote"', topics: ["UI"] }]);
+  assert.match(text, /"Name","Description","Language","Topics","Status","Link"/);
+  assert.ok(text.includes('"A, B","A ""quote"""'));
+});
