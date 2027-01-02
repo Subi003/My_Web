@@ -105,8 +105,11 @@
   if(languageFilter)controls.append(languageFilter.element);
   if(topicFilter)controls.append(topicFilter.element);
   if(statusFilter)controls.append(statusFilter.element);
+  const selectPage=element("button","select-comparison-page","Select page for comparison");selectPage.type="button";selectPage.disabled=true;
+  let currentPageProjects=[];
+  selectPage.addEventListener("click",()=>{window.togglePageSelection?.(selectedNames,currentPageProjects);clearComparisonUrl();render();});
   const refreshButton=element("button","","Refresh catalog");refreshButton.type="button";refreshButton.addEventListener("click",refreshCatalog);
-  controls.append(search,sort,favoritesOnly,size,resetDisplay,reset,random,exportFavorites,exportFormat,exportCatalog,shareFilters,filterLink,refreshButton); grid.before(controls);
+  controls.append(search,sort,favoritesOnly,size,resetDisplay,reset,random,exportFavorites,exportFormat,exportCatalog,shareFilters,filterLink,selectPage,refreshButton); grid.before(controls);
   window.attachCatalogSearchHistory?.(search,controls);
   const renderActiveFilters=window.createActiveFilters?.(controls);
   let lastUpdated=0;
@@ -127,7 +130,9 @@
     visible=window.sortCatalogProjects?window.sortCatalogProjects(visible,sort.value):visible;
     filteredProjects=visible;exportCatalog.disabled=!visible.length;
     const pageCount=Math.max(1,Math.ceil(visible.length/pageSize));page=Math.min(page,pageCount-1);
-    grid.replaceChildren(...visible.slice(page*pageSize,(page+1)*pageSize).map(card));
+    currentPageProjects=visible.slice(page*pageSize,(page+1)*pageSize);
+    selectPage.disabled=!currentPageProjects.length;selectPage.textContent=currentPageProjects.length&&currentPageProjects.every(p=>selectedNames.has(p.name))?"Deselect page":"Select page for comparison";
+    grid.replaceChildren(...currentPageProjects.map(card));
     pages.replaceChildren();
     window.renderProjectPages?.(pages,page,pageCount,visible.length,pageSize,nextPage=>{
       page=Math.max(0,Math.min(pageCount-1,nextPage));render();
