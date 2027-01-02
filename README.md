@@ -185,3 +185,6 @@ Filtered catalog exports also support CSV with quoted fields and standard column
 
 
 The comparison dialog also downloads selected projects as CSV.
+
+
+The catalog remembers your export format with the display preferences. **Reset display** restores text export.
