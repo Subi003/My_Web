@@ -194,3 +194,6 @@ Catalog sorting now supports names in either direction and oldest or newest upda
 
 
 Catalog sorting also groups projects by language or status, with unlisted values last.
+
+
+Use **Select page for comparison** to select the currently displayed projects. Once selected, the button deselects that page while preserving selections on other pages.
