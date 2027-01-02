@@ -82,7 +82,7 @@
   const pages=element("nav","portfolio-pages");pages.setAttribute("aria-label","Project pages");grid.after(pages);
   const exportCatalog=element("button","","Export filtered projects");exportCatalog.type="button";exportCatalog.disabled=true;
   const exportFormat=element("select","catalog-export-format");exportFormat.setAttribute("aria-label","Catalog export format");
-  [["txt","Text"],["json","JSON"],["md","Markdown"]].forEach(([value,label])=>{const option=element("option","",label);option.value=value;exportFormat.append(option);});
+  [["txt","Text"],["json","JSON"],["md","Markdown"],["csv","CSV"]].forEach(([value,label])=>{const option=element("option","",label);option.value=value;exportFormat.append(option);});
   let filteredProjects=[];exportCatalog.addEventListener("click",()=>window.downloadProjectCatalog?.(filteredProjects,exportFormat.value));
   const statusFilter=window.createStatusFilter?.(()=>{clearShared();page=0;render();});
   const topicFilter=window.createTopicFilter?.(()=>{clearShared();page=0;render();});
